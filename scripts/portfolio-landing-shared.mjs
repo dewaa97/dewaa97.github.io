@@ -75,6 +75,12 @@ export function getPeriodLabel(project) {
   return `${match[0]}–${match[match.length - 1]}`;
 }
 
+export function shortenClient(client) {
+  if (client.includes('(JTII)')) return 'JTII';
+  if (client.includes('/ Flying Cape')) return client.split('/')[0].trim();
+  return client;
+}
+
 export function buildBestsellersBook(project, index) {
   const roman = ROMANS[index];
   const highlights = project.highlights.slice(0, 4);
@@ -99,7 +105,7 @@ export function buildBestsellersBook(project, index) {
     prompt: `${project.role} · ${project.client} — ${project.subtitle}`,
     review: `Delivered as ${getPlatform(project)}. ${project.highlights[0] ?? project.summary}`,
     subtitle: project.subtitle,
-    client: project.client,
+    client: shortenClient(project.client),
     role: project.role,
     platform: getPlatform(project),
     coverColor: project.colorFrom,

@@ -22,6 +22,11 @@ const LandingPageBestsellersViewer = lazy(() =>
     default: module.LandingPageBestsellersViewer,
   }))
 );
+const LandingPageKageViewer = lazy(() =>
+  import('@/components/apps/landing-page/LandingPageKageViewer').then((module) => ({
+    default: module.LandingPageKageViewer,
+  }))
+);
 
 type CollectionItem = {
   id: string;
@@ -61,7 +66,9 @@ function LandingPageViewer({ item, className }: LandingPageViewerProps) {
         {item.type === 'complete-shelf' ? (
           <LandingPageShelfViewer />
         ) : item.type === 'bestsellers-showcase' ? (
-          <LandingPageBestsellersViewer />
+          <LandingPageBestsellersViewer src={item.sourcePath} />
+        ) : item.type === 'kage-showcase' ? (
+          <LandingPageKageViewer src={item.sourcePath} />
         ) : (
           <div className="flex h-full items-center justify-center p-6 text-sm text-muted-foreground">
             Viewer for this landing page type is not configured yet.
@@ -92,7 +99,9 @@ function PreviewPlaceholder({
         <p className="text-sm leading-relaxed text-muted-foreground">
           {item.type === 'complete-shelf'
             ? '3D bookshelf with WebGL — loads Three.js and a large scene. Click below to start.'
-            : 'Editorial book showcase with motion — click below to load inside the app.'}
+            : item.type === 'kage-showcase'
+              ? 'Full-page WebGL scroll experience — Three.js temple scene with heavy assets. Click below to start.'
+              : 'Editorial book showcase with motion — click below to load inside the app.'}
         </p>
       </div>
       <button

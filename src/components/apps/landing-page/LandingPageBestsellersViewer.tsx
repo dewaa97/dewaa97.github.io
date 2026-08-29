@@ -1,18 +1,16 @@
-import { BestsellersBookShowcase } from '@designcodeio/threeui';
-import '@designcodeio/threeui/style.css';
+type LandingPageBestsellersViewerProps = {
+  src?: string;
+};
 
-export function LandingPageBestsellersViewer() {
+export function LandingPageBestsellersViewer({
+  src = '/landing-pages/bestsellers-book-showcase.html',
+}: LandingPageBestsellersViewerProps) {
   return (
-    <BestsellersBookShowcase
-      className="h-full w-full"
-      headingFont="iowan-old-style"
-      bodyFont="iowan-old-style"
-      headingWeight="500"
-      bodyWeight="400"
-      primaryColor="#c3a47b"
-      headingSize={325}
-      bodySize={17}
-      headingLetterSpacing={-0.085}
+    <iframe
+      src={src}
+      title="Portfolio Field Guides"
+      className="h-full w-full border-0 bg-[#1f1b16]"
+      allow="fullscreen"
     />
   );
 }
