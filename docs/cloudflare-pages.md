@@ -16,7 +16,16 @@ This site uses **Cloudflare Pages** for the frontend and **Pages Functions** for
 
 In Cloudflare dashboard → **Workers & Pages** → **Create** → **Pages** → Connect to GitHub.
 
-Or via CLI after first deploy:
+**Build settings (required for this Vite app):**
+
+| Setting | Value |
+|---------|-------|
+| Build command | `pnpm build` |
+| Build output directory | `dist` |
+
+Do **not** use `npx next build` — this project is Vite + React, not Next.js.
+
+Or via CLI after a local build:
 
 ```bash
 pnpm build
