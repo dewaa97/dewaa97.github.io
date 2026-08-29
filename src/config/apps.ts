@@ -47,7 +47,7 @@ export const initialApps: App[] = [
   },
   {
     id: 'landing-page-collection',
-    title: 'Landing Page Collection',
+    title: 'Landing Page',
     icon: Layers,
     component: LandingPageCollectionApp,
     defaultSize: { width: 1100, height: 720 },
