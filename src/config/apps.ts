@@ -1,3 +1,4 @@
+import { lazy, type ComponentType } from 'react';
 import { FileText, Settings, BookOpen, PenLine, Briefcase, Wrench, Layers } from 'lucide-react';
 import { App } from '@/stores/appStore';
 import { PortfolioApp } from '@/components/apps/PortfolioApp';
@@ -6,7 +7,12 @@ import { SettingsApp } from '@/components/apps/SettingsApp';
 import { ReadmeApp } from '@/components/apps/ReadmeApp';
 import { ToolboxApp } from '@/components/apps/ToolboxApp';
 import { AdminEditorApp } from '@/components/apps/AdminEditorApp';
-import { LandingPageCollectionApp } from '@/components/apps/LandingPageCollectionApp';
+
+const LandingPageCollectionApp = lazy(() =>
+  import('@/components/apps/LandingPageCollectionApp').then((module) => ({
+    default: module.LandingPageCollectionApp,
+  }))
+);
 
 export const initialApps: App[] = [
   {

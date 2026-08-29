@@ -10,6 +10,7 @@
       "subtitle": "Seven projects as working volumes",
       "description": "A Three.js bookshelf where each volume maps to a delivered project — Zonasea through SGBC AI.",
       "type": "complete-shelf",
+      "sourcePath": "/landing-pages/complete-shelf-v2.html",
       "featured": true,
       "tags": ["portfolio", "three.js", "interactive", "bookshelf"],
       "projectIds": [
@@ -21,6 +22,16 @@
         "saaa-permit-payment",
         "sgbc-ai"
       ]
+    },
+    {
+      "id": "field-manuals",
+      "title": "Portfolio Field Guides",
+      "subtitle": "Editorial showcase of delivered work",
+      "description": "All seven portfolio projects as interactive field guides — highlights, role, platform, and delivery notes in an earth-toned book showcase.",
+      "type": "bestsellers-showcase",
+      "sourcePath": "/landing-pages/bestsellers-book-showcase.html",
+      "featured": true,
+      "tags": ["portfolio", "editorial", "showcase", "motion"]
     }
   ]
 }

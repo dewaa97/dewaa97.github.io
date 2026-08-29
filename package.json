@@ -6,8 +6,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "pnpm build:landing-pages && tsc -b && vite build",
     "build:portfolio-shelf": "node scripts/build-portfolio-shelf.mjs",
+    "build:bestsellers-portfolio": "node scripts/build-bestsellers-portfolio.mjs",
+    "build:landing-pages": "node scripts/build-portfolio-shelf.mjs && node scripts/build-bestsellers-portfolio.mjs",
     "lint": "eslint .",
     "test": "vitest",
     "preview": "vite preview",

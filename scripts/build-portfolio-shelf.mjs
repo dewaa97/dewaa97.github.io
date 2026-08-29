@@ -1,18 +1,19 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const root = path.resolve(__dirname, '..');
+import {
+  escapeJsString,
+  getPlatform,
+  loadPortfolioProjects,
+  root,
+  ROMANS,
+} from './portfolio-landing-shared.mjs';
 
 const sourceHtml = path.join(
   root,
   'node_modules/@designcodeio/threeui/lib-dist/assets/landing-pages/complete-shelf-v2.html'
 );
-const portfolioPath = path.join(root, 'src/data/portfolio-projects.json');
 const outputPath = path.join(root, 'public/landing-pages/complete-shelf-v2.html');
 
-const ROMANS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
 const TEMPLATE_KEYS = [
   'brackets',
   'paths',
@@ -32,16 +33,6 @@ const TEMPLATE_DIMS = [
   { width: 1.12, height: 1.63, depth: 0.28, seed: 77 },
 ];
 const FALLBACK_HEIGHTS = [390, 356, 374, 404, 365, 385, 398];
-
-const SHELF_ORDER = [
-  'zonasea',
-  'custody-app',
-  'survey-app',
-  'mandai-living-schedule',
-  'saaa-website',
-  'saaa-permit-payment',
-  'sgbc-ai',
-];
 
 function loadTemplateBooks(html) {
   const start = html.indexOf('const BOOKS = [');
@@ -66,8 +57,8 @@ function buildBook(project, index, template) {
     deck: project.summary,
     binding: `${project.client} · ${project.period}`,
     format: project.role,
-    theme: `${project.title} · ${project.subtitle}`,
-    motif: project.features[0] ?? project.role,
+    theme: project.subtitle,
+    motif: getPlatform(project),
     motifKey: TEMPLATE_KEYS[index],
     paletteLabel: `${project.title} · ${project.accent}`,
     color: project.colorFrom,
@@ -94,22 +85,23 @@ function formatBook(book) {
   const palette = Object.entries(book.palette)
     .map(([key, value]) => `          ${key}: "${value}"`)
     .join(',\n');
-
-  const chapters = book.chapters.map((c) => `"${c.replace(/"/g, '\\"')}"`).join(', ');
+  const chapters = book.chapters
+    .map((c) => `"${escapeJsString(c)}"`)
+    .join(', ');
 
   return `      {
         id: "${book.id}",
-        title: "${book.title.replace(/"/g, '\\"')}",
+        title: "${escapeJsString(book.title)}",
         roman: "${book.roman}",
-        discipline: "${book.discipline.replace(/"/g, '\\"')}",
-        note: "${book.note.replace(/"/g, '\\"')}",
-        deck: "${book.deck.replace(/"/g, '\\"')}",
-        binding: "${book.binding.replace(/"/g, '\\"')}",
-        format: "${book.format.replace(/"/g, '\\"')}",
-        theme: "${book.theme.replace(/"/g, '\\"')}",
-        motif: "${book.motif.replace(/"/g, '\\"')}",
+        discipline: "${escapeJsString(book.discipline)}",
+        note: "${escapeJsString(book.note)}",
+        deck: "${escapeJsString(book.deck)}",
+        binding: "${escapeJsString(book.binding)}",
+        format: "${escapeJsString(book.format)}",
+        theme: "${escapeJsString(book.theme)}",
+        motif: "${escapeJsString(book.motif)}",
         motifKey: "${book.motifKey}",
-        paletteLabel: "${book.paletteLabel.replace(/"/g, '\\"')}",
+        paletteLabel: "${escapeJsString(book.paletteLabel)}",
         color: "${book.color}",
         foil: "${book.foil}",
         palette: {
@@ -127,19 +119,75 @@ function buildFallbackBooks(books) {
   return books
     .map((book, index) => {
       const height = FALLBACK_HEIGHTS[index];
-      return `        <article class="fallback-book" style="--book-color:${book.color};--book-foil:${book.foil};--book-height:${height}px"><span>Volume ${book.roman}</span><strong>${book.title}</strong></article>`;
+      return `        <article class="fallback-book" style="--book-color:${book.color};--book-foil:${book.foil};--book-height:${height}px"><span>${escapeJsString(book.discipline)}</span><strong>${escapeJsString(book.title)}</strong></article>`;
     })
     .join('\n');
 }
 
-const portfolio = JSON.parse(fs.readFileSync(portfolioPath, 'utf8'));
-const projectById = Object.fromEntries(portfolio.projects.map((p) => [p.id, p]));
-const orderedProjects = SHELF_ORDER.map((id) => {
-  const project = projectById[id];
-  if (!project) throw new Error(`Missing portfolio project: ${id}`);
-  return project;
-});
+function stripCoverAtlas(html) {
+  const start = html.indexOf('const COVER_ATLAS_DATA = ');
+  if (start < 0) return html;
+  const end = html.indexOf(';\n', start);
+  if (end < 0) return html;
+  return `${html.slice(0, start)}const COVER_ATLAS_DATA = "";${html.slice(end + 1)}`;
+}
 
+function patchShelfHtml(html, books) {
+  const firstBook = books[0];
+
+  return html
+    .replace(
+      /content="Working Volumes is an original interactive Three\.js library of seven tactile field guides for contemporary creative tools\."/,
+      'content="Portfolio Shelf — seven delivered projects presented as interactive working volumes."'
+    )
+    .replace(
+      /<title>Working Volumes — Seven Tools for Making<\/title>/,
+      '<title>Portfolio Shelf — Seven Projects</title>'
+    )
+    .replace('<strong>Working Volumes</strong>', '<strong>Portfolio Shelf</strong>')
+    .replace(
+      '<span>Seven field guides for making</span>',
+      '<span>Seven projects in the field</span>'
+    )
+    .replace('<span>Edition 02 · 2026</span>', '<span>Edition 01 · Portfolio</span>')
+    .replaceAll('Codex', firstBook.title)
+    .replace(
+      '<p class="fallback__kicker">Working Volumes · Static catalog</p>',
+      '<p class="fallback__kicker">Portfolio Shelf · Static catalog</p>'
+    )
+    .replace('<dt>Binding</dt>', '<dt>Client &amp; Period</dt>')
+    .replace('<dt>Format</dt>', '<dt>Role</dt>')
+    .replace('<dt>Theme</dt>', '<dt>Focus</dt>')
+    .replace('<dt>Motif</dt>', '<dt>Platform</dt>')
+    .replace(
+      'detailEyebrow.textContent = `Volume ${book.roman} · ${book.discipline}`;',
+      'detailEyebrow.textContent = book.discipline;'
+    )
+    .replace(
+      'pointerLabelIndex.textContent = `Volume ${pad(index + 1)}`;',
+      'pointerLabelIndex.textContent = book.discipline.toUpperCase();'
+    )
+    .replaceAll('WORKING VOLUMES  /  ${book.roman}', 'PORTFOLIO')
+    .replaceAll('WORKING VOLUMES  /  ${pad(index)}', 'PORTFOLIO')
+    .replace(
+      'liveRegion.textContent = `Selected volume ${selectedIndex + 1} of ${BOOKS.length}: ${book.title}. ${book.note}`;',
+      'liveRegion.textContent = `Selected ${selectedIndex + 1} of ${BOOKS.length}: ${book.title}. ${book.note}`;'
+    )
+    .replace(
+      'Conceived as an original editorial study for Working Volumes.',
+      'Part of the delivered portfolio collection.'
+    )
+    .replace(
+      '      try {\n        await coverAtlasImage.decode();\n        coverAtlasReady = true;\n      } catch (error) {\n        coverAtlasReady = false;\n      }',
+      '      coverAtlasReady = false;'
+    );
+}
+
+function finalizeShelfHtml(html) {
+  return stripCoverAtlas(html);
+}
+
+const orderedProjects = loadPortfolioProjects();
 let html = fs.readFileSync(sourceHtml, 'utf8');
 const templateBooks = loadTemplateBooks(html);
 const books = orderedProjects.map((project, index) =>
@@ -151,32 +199,13 @@ const booksStart = html.indexOf('const BOOKS = [');
 const booksEnd = html.indexOf('];', booksStart) + 2;
 html = html.slice(0, booksStart) + booksBlock + html.slice(booksEnd);
 
-const firstBook = books[0];
-html = html
-  .replace(
-    /content="Working Volumes is an original interactive Three\.js library of seven tactile field guides for contemporary creative tools\."/,
-    'content="Portfolio Shelf — seven delivered projects presented as interactive working volumes."'
-  )
-  .replace(
-    /<title>Working Volumes — Seven Tools for Making<\/title>/,
-    '<title>Portfolio Shelf — Seven Projects</title>'
-  )
-  .replace('<strong>Working Volumes</strong>', '<strong>Portfolio Shelf</strong>')
-  .replace(
-    '<span>Seven field guides for making</span>',
-    '<span>Seven projects in the field</span>'
-  )
-  .replace('<span>Edition 02 · 2026</span>', '<span>Edition 01 · Portfolio</span>')
-  .replaceAll('Codex', firstBook.title)
-  .replace(
-    '<p class="fallback__kicker">Working Volumes · Static catalog</p>',
-    '<p class="fallback__kicker">Portfolio Shelf · Static catalog</p>'
-  );
-
 const fallbackStart = html.indexOf('<article class="fallback-book"');
 const fallbackEnd = html.indexOf('</article>', html.lastIndexOf('fallback-book')) + 10;
 html =
   html.slice(0, fallbackStart) + buildFallbackBooks(books) + html.slice(fallbackEnd);
+
+html = patchShelfHtml(html, books);
+html = finalizeShelfHtml(html);
 
 fs.mkdirSync(path.dirname(outputPath), { recursive: true });
 fs.writeFileSync(outputPath, html);

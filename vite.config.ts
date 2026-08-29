@@ -8,6 +8,13 @@ export default defineConfig({
   base: '/',
   build: {
     sourcemap: 'hidden',
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('@designcodeio/threeui')) return 'threeui';
+        },
+      },
+    },
   },
   plugins: [
     react({
