@@ -1,6 +1,8 @@
 import { create } from 'zustand';
 import { LucideIcon } from 'lucide-react';
 
+export type AppAudience = 'all' | 'general' | 'admin';
+
 export interface App {
   id: string;
   title: string;
@@ -8,6 +10,7 @@ export interface App {
   component: React.ComponentType;
   defaultSize?: { width: number; height: number };
   isResizable?: boolean;
+  audience?: AppAudience;
 }
 
 interface AppStore {

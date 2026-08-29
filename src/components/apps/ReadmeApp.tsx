@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, ExternalLink, Sparkles, MessageCircle, FlaskConical, BookOpen, Puzzle, Linkedin } from 'lucide-react';
+import { Mail, ExternalLink, Sparkles, MessageCircle, BookOpen, Puzzle, Linkedin } from 'lucide-react';
 import { cn } from '@/utils/cn';
 
 export const ReadmeApp = () => {
@@ -51,15 +51,6 @@ export const ReadmeApp = () => {
                 </div>
                 <div className="mt-1 text-xs text-muted-foreground">
                   Quick write-ups and takeaways from what I’m reading, trying, and learning.
-                </div>
-              </div>
-              <div className="rounded-2xl border border-border bg-background/60 p-3">
-                <div className="flex items-center gap-2 text-sm font-semibold">
-                  <FlaskConical size={16} />
-                  Experiments
-                </div>
-                <div className="mt-1 text-xs text-muted-foreground">
-                  Small prototypes and tests. Sometimes rough, always honest.
                 </div>
               </div>
               <div className="rounded-2xl border border-border bg-background/60 p-3">

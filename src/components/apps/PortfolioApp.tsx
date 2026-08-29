@@ -11,7 +11,13 @@ export const PortfolioApp = () => {
     <div className="h-full overflow-y-auto bg-background text-foreground p-4 sm:p-6 md:p-8">
       {/* Header */}
       <div className="flex flex-col md:flex-row items-center md:items-start gap-6 mb-12">
-        <img src={portfolioData.personalInfo.photo} alt="Profile" className="w-24 h-24 rounded-full border-4 border-primary/20 shadow-lg" />
+        <div className="shrink-0 h-20 w-20 overflow-hidden rounded-full border-4 border-primary/20 shadow-lg">
+          <img
+            src={portfolioData.personalInfo.photo}
+            alt="Profile"
+            className="h-full w-full scale-110 object-cover object-[center_38%]"
+          />
+        </div>
         <div className="text-center md:text-left">
           <h1 className="text-3xl font-bold">{portfolioData.personalInfo.name}</h1>
           <p className="text-xl text-muted-foreground">{portfolioData.personalInfo.title}</p>

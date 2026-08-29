@@ -2,12 +2,14 @@ import React, { useMemo, useState, useEffect } from 'react';
 import { useWindowStore } from '@/stores/windowStore';
 import { useAppStore } from '@/stores/appStore';
 import { useThemeStore, themes } from '@/stores/themeStore';
-import { Check, Monitor, LayoutGrid, Lock } from 'lucide-react';
+import { Check, Monitor, LayoutGrid, Lock, Briefcase, Compass } from 'lucide-react';
 import { cn } from '@/utils/cn';
 import { useDesktopIconStore } from '@/stores/desktopIconStore';
 import { useUserStore } from '@/stores/userStore';
+import { useAdminStore } from '@/stores/adminStore';
 import { initialApps } from '@/config/apps';
-import { LoginDialog } from '@/components/apps/PersonalApp';
+import { AdminLoginDialog } from '@/components/auth/AdminLoginDialog';
+import { filterAppsForVisitor, getVisitorTypeLabel } from '@/lib/appVisibility';
 import {
   RetroBrowserIcon,
   RetroExplorerIcon,
@@ -18,11 +20,12 @@ import {
 
 export const TopBar = () => {
   const [time, setTime] = useState(new Date());
-  const [isLoginDialogOpen, setIsLoginDialogOpen] = useState(false);
-  const { windows, activeWindowId, focusWindow, minimizeWindow, closeWindow, closeAllWindows } = useWindowStore();
+  const [isAdminLoginOpen, setIsAdminLoginOpen] = useState(false);
+  const { windows, activeWindowId, focusWindow, minimizeWindow, closeAllWindows } = useWindowStore();
   const { apps } = useAppStore();
   const { currentTheme, isDarkMode } = useThemeStore();
-  const { isPersonalMode, setPersonalMode } = useUserStore();
+  const { visitorType, setVisitorType, clearVisitorType } = useUserStore();
+  const { isAdmin, clearAdminSession } = useAdminStore();
   const { cleanUpIcons } = useDesktopIconStore();
   const [isWindowMenuOpen, setIsWindowMenuOpen] = useState(false);
   const [isIconMenuOpen, setIsIconMenuOpen] = useState(false);
@@ -91,27 +94,11 @@ export const TopBar = () => {
 
   const desktopApps = useMemo(() => {
     const allApps = Object.values(apps).length > 0 ? Object.values(apps) : initialApps;
-    return allApps.filter(app => {
-      if (app.id === 'explorer') {
-        return isPersonalMode;
-      }
-      return true;
-    });
-  }, [apps, isPersonalMode]);
+    return filterAppsForVisitor(allApps, visitorType, isAdmin);
+  }, [apps, visitorType, isAdmin]);
 
   const showDesktop = () => {
     windows.forEach((w) => minimizeWindow(w.id));
-  };
-
-  const closePersonal = () => {
-    // Close all personal windows first
-    windows.forEach(w => {
-      if (['explorer', 'filemanager'].includes(w.appId)) {
-        closeWindow(w.id);
-      }
-    });
-    // Then set personal mode to false
-    setPersonalMode(false);
   };
 
   return (
@@ -156,21 +143,62 @@ export const TopBar = () => {
                       : "bg-white dark:bg-zinc-800 border-border text-foreground"
             )}>
               <div className="px-2 py-1.5 text-xs font-semibold opacity-70 border-b border-border mb-1">
-                User Session
+                Visitor Session
               </div>
               
               <div className="px-2 py-1.5 text-sm">
-                Status: <span className={cn("font-semibold", isPersonalMode ? "text-success" : "text-muted-foreground")}>
-                  {isPersonalMode ? "Personal Mode Active" : "Public Mode"}
+                Viewing as:{' '}
+                <span className="font-semibold">
+                  {visitorType ? getVisitorTypeLabel(visitorType) : 'Unknown'}
                 </span>
               </div>
 
+              {isAdmin && (
+                <div className="px-2 py-1 text-xs text-success font-medium">
+                  Owner session active
+                </div>
+              )}
+
               <div className={cn('my-1 border-t', isRetro ? 'border-[#d0c8b6]/60' : 'border-border')} />
 
-              {!isPersonalMode ? (
+              <button
+                onClick={() => {
+                  setVisitorType('recruiter');
+                  setIsUserMenuOpen(false);
+                }}
+                className={cn(
+                  'w-full text-left px-2 py-1.5 text-sm rounded-md flex items-center gap-2',
+                  visitorType === 'recruiter'
+                    ? 'bg-primary/10 text-primary font-medium'
+                    : isRetro ? 'hover:bg-[#d0c8b6]/20' : 'hover:bg-muted'
+                )}
+              >
+                <Briefcase size={14} />
+                <span>Recruiter view</span>
+              </button>
+
+              <button
+                onClick={() => {
+                  setVisitorType('general');
+                  setIsUserMenuOpen(false);
+                }}
+                className={cn(
+                  'w-full text-left px-2 py-1.5 text-sm rounded-md flex items-center gap-2',
+                  visitorType === 'general'
+                    ? 'bg-primary/10 text-primary font-medium'
+                    : isRetro ? 'hover:bg-[#d0c8b6]/20' : 'hover:bg-muted'
+                )}
+              >
+                <Compass size={14} />
+                <span>General visitor view</span>
+              </button>
+
+              <div className={cn('my-1 border-t', isRetro ? 'border-[#d0c8b6]/60' : 'border-border')} />
+
+              {!isAdmin ? (
                 <button
                   onClick={() => {
-                    setIsLoginDialogOpen(true);
+                    setIsAdminLoginOpen(true);
                     setIsUserMenuOpen(false);
                   }}
                   className={cn(
@@ -179,12 +207,12 @@ export const TopBar = () => {
                   )}
                 >
                   <Lock size={14} />
-                  <span>Login</span>
+                  <span>Owner login</span>
                 </button>
               ) : (
                 <button
                   onClick={() => {
-                    closePersonal();
+                    clearAdminSession();
                     setIsUserMenuOpen(false);
                   }}
                   className={cn(
@@ -192,9 +220,22 @@ export const TopBar = () => {
                     isRetro ? 'hover:bg-red-50' : ''
                   )}
                 >
-                  <span>Logout</span>
+                  <span>Owner logout</span>
                 </button>
               )}
+
+              <button
+                onClick={() => {
+                  clearVisitorType();
+                  setIsUserMenuOpen(false);
+                }}
+                className={cn(
+                  'w-full text-left px-2 py-1.5 text-sm rounded-md text-muted-foreground hover:bg-muted',
+                  isRetro ? 'hover:bg-[#d0c8b6]/20' : ''
+                )}
+              >
+                Change visitor type
+              </button>
             </div>
           )}
         </div>
@@ -399,13 +440,9 @@ export const TopBar = () => {
         </div>
       </div>
 
-      <LoginDialog 
-        isOpen={isLoginDialogOpen}
-        onClose={() => setIsLoginDialogOpen(false)}
-        onLogin={() => {
-          setPersonalMode(true);
-          setIsLoginDialogOpen(false);
-        }}
+      <AdminLoginDialog
+        isOpen={isAdminLoginOpen}
+        onClose={() => setIsAdminLoginOpen(false)}
       />
     </div>
   );

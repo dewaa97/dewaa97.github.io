@@ -1,0 +1,234 @@
+{
+  "meta": {
+    "title": "Toolbox",
+    "description": "Curated links I reach for when designing, building, and testing apps — grouped by what each tool is actually for."
+  },
+  "categories": [
+    {
+      "id": "ai-design-skills",
+      "label": "AI Design Skills & Prompts",
+      "description": "Skills, MCP servers, and prompt kits that steer AI toward better UI — use these before or during vibe-coding.",
+      "links": [
+        {
+          "id": "needmcp",
+          "title": "NeedMCP",
+          "url": "https://needmcp.com/",
+          "description": "MCP server with design tokens and component blueprints so agents stay on-style."
+        },
+        {
+          "id": "getdesign-md",
+          "title": "getdesign.md",
+          "url": "https://getdesign.md/",
+          "description": "Structured design briefs and prompts for AI coding assistants."
+        },
+        {
+          "id": "tasteskill",
+          "title": "TasteSkill",
+          "url": "https://www.tasteskill.dev/",
+          "description": "Skill for sharpening visual taste and reducing generic AI UI output."
+        },
+        {
+          "id": "impeccable",
+          "title": "Impeccable",
+          "url": "https://impeccable.style/#",
+          "description": "Design quality bar and style rules for more polished interfaces."
+        },
+        {
+          "id": "ui-ux-pro-max-skill",
+          "title": "UI/UX Pro Max Skill",
+          "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+          "description": "GitHub agent skill packed with UI/UX heuristics for AI builders."
+        },
+        {
+          "id": "superpowered-design",
+          "title": "Superpowered Design",
+          "url": "https://superpowered.design/",
+          "description": "Design resources and frameworks for shipping better product UI faster."
+        }
+      ]
+    },
+    {
+      "id": "component-libraries",
+      "label": "Component Libraries & Inspiration",
+      "description": "Copy-paste React components, patterns, and references — good starting points before customizing.",
+      "links": [
+        {
+          "id": "shadcn-ui",
+          "title": "shadcn/ui",
+          "url": "https://ui.shadcn.com/",
+          "description": "My default component stack — Radix primitives + Tailwind, owned in your repo."
+        },
+        {
+          "id": "21st-dev",
+          "title": "21st.dev",
+          "url": "https://21st.dev/",
+          "description": "Community component marketplace — cards, heroes, navs, and more."
+        },
+        {
+          "id": "watermelon-ui",
+          "title": "Watermelon UI",
+          "url": "https://ui.watermelon.sh/",
+          "description": "Curated UI blocks and patterns."
+        },
+        {
+          "id": "motion-primitives",
+          "title": "Motion Primitives",
+          "url": "https://motion-primitives.com/",
+          "description": "Animated UI primitives built on Motion."
+        },
+        {
+          "id": "threeui",
+          "title": "ThreeUI",
+          "url": "https://threeui.com/",
+          "description": "3D UI components for React — when flat UI needs depth."
+        }
+      ]
+    },
+    {
+      "id": "animation",
+      "label": "Animation & Motion",
+      "description": "Libraries for transitions, gestures, and micro-interactions.",
+      "links": [
+        {
+          "id": "motion-dev",
+          "title": "Motion",
+          "url": "https://motion.dev/",
+          "description": "Modern animation library (evolution of Framer Motion)."
+        },
+        {
+          "id": "framer-motion",
+          "title": "Framer Motion (npm)",
+          "url": "https://www.npmjs.com/package/framer-motion",
+          "description": "Classic React animation package — still widely used in existing projects."
+        }
+      ]
+    },
+    {
+      "id": "visual-generators",
+      "label": "Backgrounds & Visual Generators",
+      "description": "Quick generators for blobs, waves, and decorative assets.",
+      "links": [
+        {
+          "id": "haikei",
+          "title": "Haikei",
+          "url": "https://app.haikei.app/",
+          "description": "Generate SVG blob, wave, and pattern backgrounds exportable to code."
+        }
+      ]
+    },
+    {
+      "id": "design-review",
+      "label": "Design Review & Quality",
+      "description": "Tools for checking whether a UI feels polished before shipping.",
+      "links": [
+        {
+          "id": "usehallmark",
+          "title": "Hallmark",
+          "url": "https://www.usehallmark.com/",
+          "description": "Design review and quality checks for product interfaces."
+        }
+      ]
+    },
+    {
+      "id": "icons",
+      "label": "Icons",
+      "description": "Icon sets and search — Lucide is the daily driver; others for variety or brand packs.",
+      "links": [
+        {
+          "id": "lucide",
+          "title": "Lucide",
+          "url": "https://lucide.dev/icons/",
+          "description": "Default icon set for most of my apps (pairs with shadcn/ui)."
+        },
+        {
+          "id": "phosphor",
+          "title": "Phosphor Icons",
+          "url": "https://phosphoricons.com/",
+          "description": "Flexible icon family with multiple weights."
+        },
+        {
+          "id": "iconify",
+          "title": "Iconify",
+          "url": "https://icon-sets.iconify.design/",
+          "description": "Search across 100+ icon sets in one place."
+        },
+        {
+          "id": "design-dev-icons",
+          "title": "design.dev Icons",
+          "url": "https://design.dev/",
+          "description": "Icon reference and design utilities."
+        },
+        {
+          "id": "iconscout",
+          "title": "IconScout",
+          "url": "https://iconscout.com/",
+          "description": "Icons, illustrations, and 3D assets."
+        },
+        {
+          "id": "flaticon",
+          "title": "Flaticon",
+          "url": "https://www.flaticon.com/",
+          "description": "Large free icon library (check license per icon)."
+        }
+      ]
+    },
+    {
+      "id": "images",
+      "label": "Free Images",
+      "description": "Stock photography for mockups, landing pages, and placeholders.",
+      "links": [
+        {
+          "id": "unsplash",
+          "title": "Unsplash",
+          "url": "https://unsplash.com/s/",
+          "description": "Free high-quality photos — my go-to for hero and content imagery."
+        }
+      ]
+    },
+    {
+      "id": "testing",
+      "label": "Testing",
+      "description": "E2E and mobile UI testing tools.",
+      "links": [
+        {
+          "id": "maestro-mcp",
+          "title": "Maestro MCP",
+          "url": "https://docs.maestro.dev/get-started/maestro-mcp",
+          "description": "MCP integration for running Maestro flows from AI agents."
+        }
+      ]
+    },
+    {
+      "id": "agent-skills",
+      "label": "Agent Skills Directory",
+      "description": "Discover and install skills for Cursor, Claude, and other AI coding agents.",
+      "links": [
+        {
+          "id": "skills-sh",
+          "title": "skills.sh",
+          "url": "https://www.skills.sh/",
+          "description": "Directory of installable agent skills — design, testing, frameworks, and more."
+        }
+      ]
+    },
+    {
+      "id": "saved-for-later",
+      "label": "Saved for Later",
+      "description": "Bookmarks I haven't fully categorized yet — worth revisiting.",
+      "links": [
+        {
+          "id": "ponytail",
+          "title": "Ponytail",
+          "url": "https://github.com/DietrichGebert/ponytail",
+          "description": "GitHub repo — saved to explore; purpose TBD."
+        },
+        {
+          "id": "superpowers",
+          "title": "Superpowers",
+          "url": "https://github.com/obra/superpowers",
+          "description": "Agent workflow skills for coding assistants — structured prompts and dev superpowers."
+        }
+      ]
+    }
+  ]
+}

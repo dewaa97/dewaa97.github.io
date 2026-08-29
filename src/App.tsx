@@ -1,15 +1,18 @@
 import React, { useEffect } from 'react';
 import { DesktopScreen } from '@/components/desktop/DesktopScreen';
+import { VisitorGateScreen } from '@/components/auth/VisitorGateScreen';
 import { useAppStore } from '@/stores/appStore';
 import { useThemeStore } from '@/stores/themeStore';
+import { useUserStore } from '@/stores/userStore';
 import { initialApps } from '@/config/apps';
 
 function App() {
   const { registerApp } = useAppStore();
   const { isDarkMode } = useThemeStore();
+  const { visitorType } = useUserStore();
 
   useEffect(() => {
-    initialApps.forEach(app => registerApp(app));
+    initialApps.forEach((app) => registerApp(app));
   }, [registerApp]);
 
   useEffect(() => {
@@ -20,9 +23,11 @@ function App() {
     }
   }, [isDarkMode]);
 
-  return (
-    <DesktopScreen />
-  );
+  if (!visitorType) {
+    return <VisitorGateScreen />;
+  }
+
+  return <DesktopScreen />;
 }
 
 export default App;

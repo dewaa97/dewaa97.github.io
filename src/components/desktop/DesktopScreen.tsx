@@ -9,11 +9,14 @@ import { useThemeStore, themes } from '@/stores/themeStore';
 import { useWindowStore } from '@/stores/windowStore';
 import { useDesktopIconStore } from '@/stores/desktopIconStore';
 import { useUserStore } from '@/stores/userStore';
+import { useAdminStore } from '@/stores/adminStore';
+import { filterAppsForVisitor } from '@/lib/appVisibility';
 import { cn } from '@/utils/cn';
 
 export const DesktopScreen = () => {
   const { apps } = useAppStore();
-  const { isPersonalMode } = useUserStore();
+  const { visitorType } = useUserStore();
+  const { isAdmin } = useAdminStore();
   
   // Get all apps for positioning (including hidden ones)
   const allApps = useMemo(() => {
@@ -22,19 +25,13 @@ export const DesktopScreen = () => {
   
   // Filter apps for display
   const desktopApps = useMemo(() => {
-    return allApps.filter(app => {
-      if (app.id === 'myarticles') {
-        return isPersonalMode;
-      }
-      return true;
-    });
-  }, [allApps, isPersonalMode]);
+    return filterAppsForVisitor(allApps, visitorType, isAdmin);
+  }, [allApps, visitorType, isAdmin]);
 
   const { currentTheme } = useThemeStore();
   const theme = themes[currentTheme];
   const { openWindow } = useWindowStore();
-  const { positions, setIconPosition } = useDesktopIconStore();
-  const didAutoOpenRef = useRef(false);
+  const { positions, setIconPosition, cleanUpIcons } = useDesktopIconStore();
   
   const constraintsRef = useRef<HTMLDivElement>(null);
   const [draggingId, setDraggingId] = useState<string | null>(null);
@@ -60,15 +57,14 @@ export const DesktopScreen = () => {
     const perCol = Math.max(1, Math.floor((availableHeight - rowHeight) / rowHeight));
     
     const map: Record<string, { x: number; y: number }> = {};
-    // Position apps from bottom to top based on allApps (including hidden ones)
-    allApps.forEach((app, index) => {
+    desktopApps.forEach((app, index) => {
       const col = Math.floor(index / perCol);
       const row = index % perCol;
-      const startY = availableHeight - rowHeight - (row * rowHeight);
+      const startY = 8 + row * rowHeight;
       map[app.id] = { x: startX + col * colWidth, y: startY };
     });
     return map;
-  }, [allApps, containerSize.height]);
+  }, [desktopApps, containerSize.height]);
 
   useEffect(() => {
     if (!constraintsRef.current) return;
@@ -86,26 +82,41 @@ export const DesktopScreen = () => {
     return () => observer.disconnect();
   }, []);
 
+  const desktopAppIds = useMemo(
+    () => desktopApps.map((app) => app.id).join(','),
+    [desktopApps]
+  );
+
   useEffect(() => {
-    if (didAutoOpenRef.current) return;
-    didAutoOpenRef.current = true;
+    if (!visitorType || desktopApps.length === 0) return;
 
-    try {
-      const key = 'dfs-readme-opened';
-      const already = window.localStorage.getItem(key);
-      if (already) return;
-      window.localStorage.setItem(key, '1');
-    } catch {
-      // ignore
-    }
+    const runCleanup = () => {
+      const rect = constraintsRef.current?.getBoundingClientRect();
+      const width = rect?.width ?? window.innerWidth;
+      const height = rect?.height ?? window.innerHeight - 32;
 
-    const hasReadme = desktopApps.some((a) => a.id === 'readme');
-    if (!hasReadme) return;
+      cleanUpIcons(
+        desktopApps.map((app) => app.id),
+        { width, height, topOffset: 0 }
+      );
+    };
+
+    runCleanup();
+    window.requestAnimationFrame(runCleanup);
+  }, [visitorType, desktopAppIds, containerSize.width, containerSize.height, cleanUpIcons, desktopApps]);
+
+  useEffect(() => {
+    if (visitorType !== 'recruiter') return;
+    if (desktopApps.length === 0) return;
+
+    const autoOpenId = 'portfolio';
+    const hasApp = desktopApps.some((app) => app.id === autoOpenId);
+    if (!hasApp) return;
 
     window.setTimeout(() => {
-      openWindow('readme', 'Read Me');
+      openWindow(autoOpenId, 'Resume');
     }, 0);
-  }, [desktopApps, openWindow]);
+  }, [desktopApps, openWindow, visitorType]);
 
   useEffect(() => {
     const applyAppHeight = () => {

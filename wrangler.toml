@@ -1,0 +1,13 @@
+name = "dewaa97"
+compatibility_date = "2024-09-23"
+pages_build_output_dir = "dist"
+
+# Uncomment after creating D1: `wrangler d1 create about-me-articles`
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "about-me-articles"
+# database_id = "<your-database-id>"
+# migrations_dir = "migrations"
+
+[vars]
+# Set ADMIN_PASSWORD in Cloudflare dashboard or via `wrangler secret put ADMIN_PASSWORD`

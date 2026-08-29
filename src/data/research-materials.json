@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "title": "Research Lab",
+    "description": "Stack and tooling research — what to use for web, mobile, backend, testing, and deployment.",
+    "lastUpdated": "2025-08-25"
+  },
+  "categories": [
+    { "id": "web-frontend", "label": "Web Frontend", "description": "Frameworks, styling, and component libraries" },
+    { "id": "mobile", "label": "Mobile", "description": "Cross-platform and native mobile development" },
+    { "id": "backend", "label": "Backend", "description": "APIs, databases, and serverless" },
+    { "id": "testing", "label": "Testing", "description": "Unit, integration, and E2E testing" },
+    { "id": "devops", "label": "DevOps & Deploy", "description": "CI/CD, hosting, and monitoring" }
+  ],
+  "entries": [
+    {
+      "id": "react-vite-portfolio",
+      "title": "React + Vite for a personal portfolio",
+      "category": "web-frontend",
+      "type": "note",
+      "status": "published",
+      "summary": "Why this site uses React 18 + Vite instead of Next.js for a desktop-style portfolio.",
+      "tags": ["react", "vite", "typescript"],
+      "content": "## Decision\n\nThis portfolio is a client-side SPA with a desktop metaphor — no SSR needed.\n\n## Why React + Vite\n\n- **Fast dev server** with HMR\n- **Simple deploy** to Cloudflare Pages (static `dist/`)\n- **No server runtime** required for Phase 1\n- Zustand for lightweight state, no Redux overhead\n\n## Tradeoffs\n\n- No built-in routing SEO per page (acceptable for personal site)\n- Client-side only until Workers API is added for CMS",
+      "publishedAt": "2025-08-25"
+    },
+    {
+      "id": "tailwind-shadcn-stack",
+      "title": "Tailwind CSS + shadcn/ui as the design system",
+      "category": "web-frontend",
+      "type": "comparison",
+      "status": "published",
+      "summary": "Evaluating utility-first CSS with copy-paste components vs full UI kits like MUI or Chakra.",
+      "tags": ["tailwind", "shadcn", "design-system"],
+      "content": "## Compared\n\n| Approach | Pros | Cons |\n|----------|------|------|\n| **Tailwind + shadcn** | Full control, small bundle, accessible primitives (Radix) | Manual consistency discipline |\n| **MUI / Chakra** | Fast start, complete components | Harder to customize, larger bundle |\n| **Plain CSS modules** | Zero deps | Slower iteration, no design tokens |\n\n## Verdict\n\nTailwind + shadcn/ui wins for a personal site where you own every component and want `rounded-2xl` consistency without fighting a theme API.",
+      "publishedAt": "2025-08-25"
+    },
+    {
+      "id": "cloudflare-pages-vs-workers-url",
+      "title": "Cloudflare Pages vs Workers.dev for hosting",
+      "category": "devops",
+      "type": "note",
+      "status": "published",
+      "summary": "Use Pages for the frontend (short URL), Workers only for API routes on the same domain.",
+      "tags": ["cloudflare", "pages", "workers"],
+      "content": "## Problem\n\n`about.dewaa97.workers.dev` feels too long compared to `dewaa97.pages.dev`.\n\n## Solution\n\n- **Frontend**: Cloudflare Pages → `dewaa97.pages.dev` or custom domain\n- **API**: Pages Functions at `/api/*` on the same domain\n- **Database**: D1 for articles, R2 optional for media\n\nWorkers.dev subdomain is only for standalone worker testing — not needed in production.",
+      "publishedAt": "2025-08-25"
+    },
+    {
+      "id": "vitest-testing-setup",
+      "title": "Vitest + Testing Library for React components",
+      "category": "testing",
+      "type": "experiment",
+      "status": "published",
+      "summary": "Lightweight test setup for window manager and app components without Jest.",
+      "tags": ["vitest", "testing-library", "react"],
+      "content": "## Setup\n\n- `vitest` with `jsdom` environment\n- `@testing-library/react` for component tests\n- Tests live next to components in `__tests__/` folders\n\n## What we test\n\n- Window open/close/focus behavior\n- Portfolio and file explorer rendering\n- Desktop icon positioning logic\n\n## Not tested yet\n\n- E2E flows (could add Playwright later)\n- Visual regression",
+      "publishedAt": "2025-08-25"
+    },
+    {
+      "id": "mobile-flutter-vs-rn",
+      "title": "Flutter vs React Native for side projects",
+      "category": "mobile",
+      "type": "comparison",
+      "status": "published",
+      "summary": "Quick comparison for choosing a mobile stack when you already know React.",
+      "tags": ["flutter", "react-native", "mobile"],
+      "content": "## React Native\n\n- Reuse React/TypeScript knowledge\n- Expo simplifies builds and OTA updates\n- Native feel varies by library choices\n\n## Flutter\n\n- Consistent UI across platforms (own rendering engine)\n- Dart learning curve\n- Excellent tooling and hot reload\n\n## For this portfolio context\n\nWeb-first with responsive design covers most visitors. Native mobile is a separate project decision — RN if team knows React, Flutter if UI consistency is top priority.",
+      "publishedAt": "2025-08-25"
+    }
+  ]
+}

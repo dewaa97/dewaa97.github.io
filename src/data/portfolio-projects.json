@@ -1,0 +1,197 @@
+{
+  "meta": {
+    "title": "Portfolio",
+    "description": "Selected projects managed as a project manager and delivered with full AI-assisted development."
+  },
+  "sections": [
+    {
+      "id": "project-management",
+      "label": "Managed as Project Manager",
+      "description": "End-to-end delivery across web, mobile, and internal enterprise systems."
+    },
+    {
+      "id": "ai-assisted",
+      "label": "PM + AI-Assisted Development",
+      "description": "Owned product direction and shipped production-ready builds using AI orchestration."
+    }
+  ],
+  "projects": [
+    {
+      "id": "zonasea",
+      "sectionId": "project-management",
+      "title": "Zonasea",
+      "subtitle": "Cargo & Vessel Marketplace",
+      "client": "Zonasea",
+      "period": "May 2019 – Jul 2021",
+      "sortDate": "2019-05",
+      "status": "public",
+      "url": "https://zonasea.com",
+      "role": "Project Manager",
+      "colorFrom": "#0369a1",
+      "colorTo": "#1e3a8a",
+      "accent": "#38bdf8",
+      "logo": "/portfolio-logos/zonasea.png",
+      "summary": "Web product connecting cargo owners with vessel owners — chat, bidding, GPS tracking, document management, and ship join approvals.",
+      "highlights": [
+        "Marketplace matching cargo owners and vessel owners",
+        "Real-time chat and bidding workflows",
+        "GPS tracking and document management",
+        "Ship join approval flows"
+      ],
+      "features": ["Web App", "Marketplace", "GPS Tracking", "Chat", "Bidding", "Document Management"],
+      "technologies": []
+    },
+    {
+      "id": "custody-app",
+      "sectionId": "project-management",
+      "title": "Custody App",
+      "subtitle": "JTII Internal Document Control",
+      "client": "JTrust Investment Indonesia (JTII)",
+      "period": "Dec 2021 – Feb 2022",
+      "sortDate": "2021-12",
+      "status": "internal",
+      "role": "Project Manager",
+      "colorFrom": "#047857",
+      "colorTo": "#0f172a",
+      "accent": "#34d399",
+      "summary": "Internal app for managing inbound and outbound documents. Access restricted to office network and location — usable only on-site via company Wi‑Fi.",
+      "highlights": [
+        "Web admin + Android (APK, not on Play Store)",
+        "Geo/network-restricted access — office-only usage",
+        "Document custody tracking for JTII operations",
+        "Delivered after successful stakeholder rollout"
+      ],
+      "features": ["Android App", "Web Admin", "Office-Only Access", "Location Gate", "Document Custody"],
+      "technologies": []
+    },
+    {
+      "id": "survey-app",
+      "sectionId": "project-management",
+      "title": "Survey App",
+      "subtitle": "JTII Field Survey Platform",
+      "client": "JTrust Investment Indonesia (JTII)",
+      "period": "Dec 2021 – Feb 2022 · CR May – Oct 2022",
+      "sortDate": "2021-12",
+      "status": "internal",
+      "role": "Project Manager",
+      "colorFrom": "#d97706",
+      "colorTo": "#292524",
+      "accent": "#fbbf24",
+      "summary": "Repeat order after Custody App. Surveyors capture field data, photos, and coordinates for collateral valuation analysis by admins.",
+      "highlights": [
+        "Web admin + mobile for field surveyors",
+        "Photo, data, and coordinate capture on-site",
+        "Collateral valuation support for credit risk teams",
+        "Change request phase: May – Oct 2022",
+        "Internal APK distribution; API hosted on JTII office network"
+      ],
+      "features": ["Android App", "Web Admin", "GPS Capture", "Photo Capture", "Collateral Valuation"],
+      "technologies": []
+    },
+    {
+      "id": "mandai-living-schedule",
+      "sectionId": "ai-assisted",
+      "title": "Mandai Living Schedule",
+      "subtitle": "Schedule & Resources Management POC",
+      "client": "Mandai / Flying Cape",
+      "period": "Jun 2026 – Aug 2026",
+      "sortDate": "2026-06",
+      "status": "poc",
+      "role": "PM + Full AI Orchestration",
+      "colorFrom": "#0a5c36",
+      "colorTo": "#0a2e0e",
+      "accent": "#127a48",
+      "logo": "/portfolio-logos/mandai.ico",
+      "logoClassName": "size-14 object-contain",
+      "summary": "POC for managing venues, personnel, and programmes. Schools can find available venues and staff based on programme type and attendee count.",
+      "highlights": [
+        "Venue, personnel, and programme management",
+        "Availability matching by programme + attendee size",
+        "Built rapidly with AI-assisted development",
+        "Awaiting Mandai implementation decision — not yet live"
+      ],
+      "features": ["Venue Management", "Personnel Scheduling", "Programme Booking", "Availability Matching"],
+      "technologies": ["Next.js", "PostgreSQL", "Vercel", "Supabase"]
+    },
+    {
+      "id": "sgbc-ai",
+      "sectionId": "ai-assisted",
+      "title": "SGBC AI Implementation",
+      "subtitle": "Document Review Automation",
+      "client": "SGBC / Flying Cape",
+      "period": "Jul 2026 – Aug 2026",
+      "sortDate": "2026-07",
+      "status": "poc",
+      "role": "PM + Full AI Orchestration",
+      "colorFrom": "#42896b",
+      "colorTo": "#1a3d2f",
+      "accent": "#5eba93",
+      "logo": "/portfolio-logos/sgbc.png",
+      "logoClassName": "size-16 object-contain",
+      "summary": "POC to automate membership document review using Gemini — extracting content and applying dynamic prompts to approve or reject applications in minutes instead of days.",
+      "highlights": [
+        "AI review for high-volume membership applications",
+        "Gemini-powered document extraction and analysis",
+        "Customisable prompts per review criteria",
+        "Reduced multi-day review cycles to minutes",
+        "Go-live timeline still under discussion"
+      ],
+      "features": ["Document Review", "Dynamic Prompts", "Application Workflow", "Extraction Pipeline"],
+      "technologies": ["Next.js", "PostgreSQL", "AWS Amplify", "AWS RDS", "AWS S3", "Gemini AI"]
+    },
+    {
+      "id": "saaa-website",
+      "sectionId": "ai-assisted",
+      "title": "SAAA Website Revamp",
+      "subtitle": "Full CMS + Dynamic Microsites",
+      "client": "SAAA / Flying Cape",
+      "period": "Jun 2026 – Oct 2026",
+      "sortDate": "2026-06",
+      "status": "pending-launch",
+      "role": "PM + Full AI Orchestration",
+      "colorFrom": "#c41e3a",
+      "colorTo": "#9b1b2f",
+      "accent": "#f87171",
+      "logo": "/portfolio-logos/saaa.png",
+      "logoClassName": "max-h-11 w-auto object-contain",
+      "logoBoxClassName": "bg-white/95",
+      "summary": "Complete website redesign and rebuild with dynamic content — partners, members, articles, publications, council content, and nested microsites. Full admin with RBAC and audit trail.",
+      "highlights": [
+        "End-to-end design mockups through production build",
+        "Dynamic logos, partners, members, articles, flipbooks",
+        "Member council content + in-site microsites",
+        "Web admin with RBAC and full audit trail",
+        "Development completed Aug 2026 — awaiting go-live date"
+      ],
+      "features": ["CMS", "RBAC", "Audit Trail", "Microsites", "Dynamic Content", "Flipbooks"],
+      "technologies": ["Next.js", "PostgreSQL", "AWS Amplify", "AWS RDS", "AWS S3", "TypeScript"]
+    },
+    {
+      "id": "saaa-permit-payment",
+      "sectionId": "ai-assisted",
+      "title": "SAAA Permit & Payment",
+      "subtitle": "Cargo Permit Forms + Stripe",
+      "client": "SAAA / Flying Cape",
+      "period": "Jun 2026 – Oct 2026",
+      "sortDate": "2026-06",
+      "status": "pending-launch",
+      "role": "PM + Full AI Orchestration",
+      "colorFrom": "#c41e3a",
+      "colorTo": "#7f1d1d",
+      "accent": "#fca5a5",
+      "logo": "/portfolio-logos/saaa.png",
+      "logoClassName": "max-h-11 w-auto object-contain",
+      "logoBoxClassName": "bg-white/95",
+      "summary": "Companion to the SAAA website — permit origin cargo forms, neutral airway bills, barcode labels, dynamic member/non-member pricing, Stripe payments, and reporting.",
+      "highlights": [
+        "Permit origin cargo + neutral airway bill workflows",
+        "Barcode label generation",
+        "Dynamic pricing for members and non-members",
+        "Stripe payment integration + reporting dashboard",
+        "User login and web admin for operations"
+      ],
+      "features": ["Permit Forms", "Airway Bills", "Barcode Labels", "Dynamic Pricing", "Reporting", "User Auth"],
+      "technologies": ["Next.js", "PostgreSQL", "AWS Amplify", "AWS RDS", "AWS S3", "Stripe", "TypeScript"]
+    }
+  ]
+}

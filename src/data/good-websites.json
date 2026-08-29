@@ -1,0 +1,225 @@
+{
+  "meta": {
+    "title": "Good Websites",
+    "description": "A curated collection of resources, principles, and references for building websites that look great, feel great, and work well.",
+    "lastUpdated": "2025-08-25"
+  },
+  "categories": [
+    { "id": "principles", "label": "Principles", "description": "Core design thinking and fundamentals" },
+    { "id": "ui-ux", "label": "UI / UX", "description": "Patterns, usability, and interaction design" },
+    { "id": "typography", "label": "Typography", "description": "Fonts, scales, and readability" },
+    { "id": "accessibility", "label": "Accessibility", "description": "Inclusive design and WCAG" },
+    { "id": "performance", "label": "Performance", "description": "Speed, Core Web Vitals, optimization" },
+    { "id": "inspiration", "label": "Inspiration", "description": "Reference sites and design galleries" },
+    { "id": "tools", "label": "Tools", "description": "Libraries, design systems, and kits" },
+    { "id": "learning", "label": "Learning", "description": "Courses, articles, and guides" }
+  ],
+  "resources": [
+    {
+      "id": "laws-of-ux",
+      "title": "Laws of UX",
+      "url": "https://lawsofux.com/",
+      "description": "A collection of best practices that designers can consider when building user interfaces.",
+      "category": "principles",
+      "tags": ["psychology", "heuristics"],
+      "featured": true
+    },
+    {
+      "id": "refactoring-ui",
+      "title": "Refactoring UI",
+      "url": "https://www.refactoringui.com/",
+      "description": "Practical tactics for designing beautiful interfaces without a design background.",
+      "category": "principles",
+      "tags": ["visual-design", "spacing", "color"],
+      "featured": true
+    },
+    {
+      "id": "nngroup",
+      "title": "Nielsen Norman Group",
+      "url": "https://www.nngroup.com/articles/",
+      "description": "Evidence-based UX research articles from the pioneers of usability.",
+      "category": "ui-ux",
+      "tags": ["research", "usability", "heuristics"],
+      "featured": true
+    },
+    {
+      "id": "growth-design",
+      "title": "Growth.Design",
+      "url": "https://growth.design/",
+      "description": "Comic-style case studies that break down UX decisions in real products.",
+      "category": "ui-ux",
+      "tags": ["case-studies", "psychology"],
+      "featured": false
+    },
+    {
+      "id": "mobbin",
+      "title": "Mobbin",
+      "url": "https://mobbin.com/",
+      "description": "Browse thousands of real mobile and web UI patterns from top apps.",
+      "category": "inspiration",
+      "tags": ["patterns", "mobile", "screenshots"],
+      "featured": true
+    },
+    {
+      "id": "godly",
+      "title": "Godly",
+      "url": "https://godly.website/",
+      "description": "A curated gallery of the best web design on the internet.",
+      "category": "inspiration",
+      "tags": ["gallery", "web-design"],
+      "featured": false
+    },
+    {
+      "id": "land-book",
+      "title": "Land-book",
+      "url": "https://land-book.com/",
+      "description": "Design gallery focused on landing pages and marketing sites.",
+      "category": "inspiration",
+      "tags": ["landing-pages", "marketing"],
+      "featured": false
+    },
+    {
+      "id": "type-scale",
+      "title": "Type Scale",
+      "url": "https://typescale.com/",
+      "description": "Visual type scale calculator — preview font size ratios before you commit.",
+      "category": "typography",
+      "tags": ["calculator", "scale"],
+      "featured": true
+    },
+    {
+      "id": "practical-typography",
+      "title": "Practical Typography",
+      "url": "https://practicaltypography.com/",
+      "description": "A free online book on typography for non-designers by Matthew Butterick.",
+      "category": "typography",
+      "tags": ["book", "readability"],
+      "featured": false
+    },
+    {
+      "id": "fontshare",
+      "title": "Fontshare",
+      "url": "https://www.fontshare.com/",
+      "description": "Free, high-quality fonts for personal and commercial use.",
+      "category": "typography",
+      "tags": ["fonts", "free"],
+      "featured": false
+    },
+    {
+      "id": "a11y-project",
+      "title": "The A11Y Project",
+      "url": "https://www.a11yproject.com/",
+      "description": "A community-driven effort to make digital accessibility easier.",
+      "category": "accessibility",
+      "tags": ["checklist", "guides"],
+      "featured": true
+    },
+    {
+      "id": "webaim",
+      "title": "WebAIM",
+      "url": "https://webaim.org/",
+      "description": "Accessibility resources including contrast checkers and evaluation tools.",
+      "category": "accessibility",
+      "tags": ["contrast", "tools"],
+      "featured": false
+    },
+    {
+      "id": "wcag-quickref",
+      "title": "WCAG 2.2 Quick Reference",
+      "url": "https://www.w3.org/WAI/WCAG22/quickref/",
+      "description": "Official W3C quick reference for Web Content Accessibility Guidelines.",
+      "category": "accessibility",
+      "tags": ["wcag", "standards"],
+      "featured": false
+    },
+    {
+      "id": "web-dev",
+      "title": "web.dev",
+      "url": "https://web.dev/",
+      "description": "Google's resource for building fast, reliable, and accessible web experiences.",
+      "category": "performance",
+      "tags": ["core-web-vitals", "guides"],
+      "featured": true
+    },
+    {
+      "id": "web-vitals",
+      "title": "Core Web Vitals",
+      "url": "https://web.dev/articles/vitals",
+      "description": "Essential metrics for a healthy site: LCP, INP, and CLS explained.",
+      "category": "performance",
+      "tags": ["metrics", "lighthouse"],
+      "featured": false
+    },
+    {
+      "id": "tailwindcss",
+      "title": "Tailwind CSS",
+      "url": "https://tailwindcss.com/docs",
+      "description": "Utility-first CSS framework for rapid, consistent UI development.",
+      "category": "tools",
+      "tags": ["css", "framework"],
+      "featured": true
+    },
+    {
+      "id": "shadcn-ui",
+      "title": "shadcn/ui",
+      "url": "https://ui.shadcn.com/",
+      "description": "Beautifully designed components you copy into your project and own.",
+      "category": "tools",
+      "tags": ["react", "components", "radix"],
+      "featured": true
+    },
+    {
+      "id": "radix-ui",
+      "title": "Radix UI",
+      "url": "https://www.radix-ui.com/",
+      "description": "Unstyled, accessible primitives for building design systems.",
+      "category": "tools",
+      "tags": ["accessibility", "primitives"],
+      "featured": false
+    },
+    {
+      "id": "smashing-magazine",
+      "title": "Smashing Magazine",
+      "url": "https://www.smashingmagazine.com/",
+      "description": "Articles on web design, development, and UX from industry experts.",
+      "category": "learning",
+      "tags": ["articles", "tutorials"],
+      "featured": false
+    },
+    {
+      "id": "css-tricks",
+      "title": "CSS-Tricks",
+      "url": "https://css-tricks.com/",
+      "description": "Daily articles on CSS, layout, and front-end techniques.",
+      "category": "learning",
+      "tags": ["css", "frontend"],
+      "featured": false
+    },
+    {
+      "id": "frontend-masters",
+      "title": "Frontend Masters",
+      "url": "https://frontendmasters.com/",
+      "description": "Deep-dive courses on JavaScript, CSS, and modern web development.",
+      "category": "learning",
+      "tags": ["courses", "video"],
+      "featured": false
+    },
+    {
+      "id": "interface-design",
+      "title": "Learn UI Design",
+      "url": "https://learnui.design/",
+      "description": "Courses on visual design fundamentals for developers and PMs.",
+      "category": "learning",
+      "tags": ["courses", "visual-design"],
+      "featured": false
+    }
+  ],
+  "notes": [
+    {
+      "id": "principles",
+      "title": "Design Principles Checklist",
+      "description": "A personal checklist for layout, hierarchy, typography, performance, and accessibility.",
+      "file": "collection/good-websites/principles.md"
+    }
+  ]
+}

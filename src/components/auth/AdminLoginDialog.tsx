@@ -1,34 +1,55 @@
 import React, { useState } from 'react';
 import { Lock, AlertCircle } from 'lucide-react';
 import { cn } from '@/utils/cn';
+import { useAdminStore } from '@/stores/adminStore';
+import { loginAdmin } from '@/lib/api';
 
-export const LoginDialog = ({ isOpen, onClose, onLogin }: { isOpen: boolean; onClose: () => void; onLogin: () => void }) => {
+export const AdminLoginDialog = ({
+  isOpen,
+  onClose,
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+}) => {
   const [password, setPassword] = useState('');
   const [error, setError] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const { setAdminSession } = useAdminStore();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (password === 'Salviohexia123!@#') {
-      setError(false);
-      setPassword('');
-      onLogin();
-    } else {
+    setIsLoading(true);
+    setError(false);
+
+    try {
+      const result = await loginAdmin(password);
+      if (result.success && result.token) {
+        setAdminSession(result.token);
+        setPassword('');
+        onClose();
+      } else {
+        setError(true);
+        setPassword('');
+      }
+    } catch {
       setError(true);
       setPassword('');
+    } finally {
+      setIsLoading(false);
     }
   };
 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 backdrop-blur-sm">
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[200] backdrop-blur-sm">
       <div className="bg-background border-2 border-border rounded-2xl shadow-2xl w-full max-w-sm p-8 space-y-6">
         <div className="text-center space-y-2">
           <div className="mx-auto w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-4">
             <Lock size={32} />
           </div>
-          <h2 className="text-2xl font-bold">Access Private Access</h2>
-          <p className="text-muted-foreground">Please enter your password to continue</p>
+          <h2 className="text-2xl font-bold">Owner Login</h2>
+          <p className="text-muted-foreground">Sign in to manage articles and drafts</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -40,12 +61,13 @@ export const LoginDialog = ({ isOpen, onClose, onLogin }: { isOpen: boolean; onC
                 setPassword(e.target.value);
                 if (error) setError(false);
               }}
-              placeholder="Enter password"
+              placeholder="Enter admin password"
               className={cn(
-                "w-full px-4 py-3 rounded-xl bg-muted border-2 transition-all outline-none",
-                error ? "border-destructive focus:border-destructive" : "border-transparent focus:border-primary"
+                'w-full px-4 py-3 rounded-xl bg-muted border-2 transition-all outline-none',
+                error ? 'border-destructive focus:border-destructive' : 'border-transparent focus:border-primary'
               )}
               autoFocus
+              disabled={isLoading}
             />
             {error && (
               <div className="flex items-center gap-2 text-destructive text-sm px-1 animate-in slide-in-from-top-1">
@@ -57,9 +79,10 @@ export const LoginDialog = ({ isOpen, onClose, onLogin }: { isOpen: boolean; onC
 
           <button
             type="submit"
-            className="w-full py-3 bg-primary text-primary-foreground rounded-xl font-bold hover:opacity-90 transition-opacity active:scale-[0.98]"
+            disabled={isLoading || !password}
+            className="w-full py-3 bg-primary text-primary-foreground rounded-xl font-bold hover:opacity-90 transition-opacity active:scale-[0.98] disabled:opacity-50"
           >
-            Unlock
+            {isLoading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
 
@@ -72,10 +95,4 @@ export const LoginDialog = ({ isOpen, onClose, onLogin }: { isOpen: boolean; onC
       </div>
     </div>
   );
-};
-
-export const PersonalApp = () => {
-  // This component is no longer used as a desktop app
-  // Login functionality is now in TopBar
-  return null;
 };

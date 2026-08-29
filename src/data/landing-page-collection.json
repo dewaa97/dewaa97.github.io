@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "title": "Landing Page Collection",
+    "description": "Interactive landing pages and editorial experiences — portfolio work presented as collectible volumes."
+  },
+  "items": [
+    {
+      "id": "portfolio-shelf",
+      "title": "Portfolio Shelf",
+      "subtitle": "Seven projects as working volumes",
+      "description": "A Three.js bookshelf where each volume maps to a delivered project — Zonasea through SGBC AI.",
+      "type": "complete-shelf",
+      "featured": true,
+      "tags": ["portfolio", "three.js", "interactive", "bookshelf"],
+      "projectIds": [
+        "zonasea",
+        "custody-app",
+        "survey-app",
+        "mandai-living-schedule",
+        "saaa-website",
+        "saaa-permit-payment",
+        "sgbc-ai"
+      ]
+    }
+  ]
+}

@@ -4,7 +4,7 @@
     "title": "Project Manager at Flying Cape Technologies",
     "fyi": "AI enthusiast",
     "bio": "Leading cross-functional teams and delivering innovative tech solutions for 3+ years. Experienced in project management, customer requirement gathering, and collaborating with UI/UX, developers, and data analysts to bring products to life. Passionate about collaborative problem-solving—turning challenges into actionable plans and sharing knowledge to help teams and clients succeed. Committed to continuous learning and adaptively mastering new insights, skills, and perspectives across any field. Passionate about AI-assisted product building.",
-    "photo": "https://github.com/shadcn.png",
+    "photo": "/profile.jpg",
     "contact": {
         "email": "dewafakhashiva@gmail.com",
         "linkedin": "https://linkedin.com/in/dewaa97"
@@ -19,8 +19,8 @@
       "workMode": "Remote",
       "startDate": "Feb 2023",
       "endDate": "Present",
-      "description": "Lead cross-functional teams to deliver tech solutions on schedule by identifying roadblocks and driving collaborative problem-solving. Manage project delivery with UI/UX designers, developers, and QA to ensure customer success.",
-      "technologies": ["Project Management", "Cross-functional Leadership", "Tech Solutions"]
+      "description": "Lead cross-functional teams to deliver tech solutions on schedule by identifying roadblocks and driving collaborative problem-solving. Manage project delivery with UI/UX designers, developers, and QA to ensure customer success. Pioneer for AI-assisted development at Flying Cape — launched multiple pilot projects, adopted the workflow early, and encouraged adoption across the dev team to improve design output, development speed, and overall project quality.",
+      "technologies": ["Project Management", "Cross-functional Leadership", "Tech Solutions", "AI-Assisted Product Building"]
     },
     {
       "id": "2",
