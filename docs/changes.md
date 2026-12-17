@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-17 (5) — Dewa
+- Live AI Settings save failed ("KV binding AI_SETTINGS is missing"): created Cloudflare KV namespace AI_SETTINGS and bound it in `wrangler.toml`, which Pages uses as its config source.
+
 ## 2026-12-17 (4) — Dewa
 - Owner (admin) password changed: stored as Cloudflare Pages production secret ADMIN_PASSWORD and in local `.dev.vars` (quoted, since `#` starts a comment there). Takes effect on the next deploy.
 - AI Settings model field: no more typing the id, and no native select. Custom dropdown (`src/components/ui/Listbox.tsx`) filled from OpenRouter's live model list via admin-only `/api/ai-models`: only models where every price is 0 and output is text only (music/image models dropped). "Free Models Router" (openrouter/free) is first and marked Recommended because it keeps answering when a free model disappears. A saved model that is no longer free shows as "no longer free". If the list cannot load, the field falls back to typing the id.
