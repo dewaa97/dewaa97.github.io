@@ -288,7 +288,7 @@ export const Window: React.FC<WindowProps> = ({ window: windowState, children })
       <WindowTitleBar window={windowState} dragControls={dragControls} />
       <div className={cn(
           "flex-1 overflow-hidden relative",
-          isRetro ? "bg-[#fcfbf9]" : isGlassy ? "bg-white/50 dark:bg-black/50" : "bg-card"
+          isRetro ? "bg-[#fcfbf9]" : isGlassy ? "bg-transparent" : "bg-card"
       )} onPointerDown={() => focusWindow(windowState.id)}>
          {children}
       </div>

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Lock, AlertCircle } from 'lucide-react';
 import { cn } from '@/utils/cn';
 import { useAdminStore } from '@/stores/adminStore';
@@ -41,9 +42,10 @@ export const AdminLoginDialog = ({
 
   if (!isOpen) return null;
 
-  return (
+  // Portal to <body>: the Spatial top bar uses backdrop-filter, which would trap a fixed overlay inside the bar.
+  return createPortal(
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[200] backdrop-blur-sm">
-      <div className="bg-background border-2 border-border rounded-2xl shadow-2xl w-full max-w-sm p-8 space-y-6">
+      <div className="bg-background text-foreground border border-black/10 rounded-2xl shadow-2xl w-full max-w-sm p-8 space-y-6">
         <div className="text-center space-y-2">
           <div className="mx-auto w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-4">
             <Lock size={32} />
@@ -63,8 +65,8 @@ export const AdminLoginDialog = ({
               }}
               placeholder="Enter admin password"
               className={cn(
-                'w-full px-4 py-3 rounded-xl bg-muted border-2 transition-all outline-none',
-                error ? 'border-destructive focus:border-destructive' : 'border-transparent focus:border-primary'
+                'w-full px-4 py-3 rounded-xl bg-white text-[#14161c] placeholder:text-[#8a8e99] border-2 transition-all outline-none',
+                error ? 'border-destructive focus:border-destructive' : 'border-black/10 focus:border-[#14161c]'
               )}
               autoFocus
               disabled={isLoading}
@@ -93,6 +95,7 @@ export const AdminLoginDialog = ({
           Cancel
         </button>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

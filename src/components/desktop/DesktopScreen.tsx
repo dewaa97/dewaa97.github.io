@@ -12,6 +12,8 @@ import { useUserStore } from '@/stores/userStore';
 import { useAdminStore } from '@/stores/adminStore';
 import { filterAppsForVisitor } from '@/lib/appVisibility';
 import { cn } from '@/utils/cn';
+import { AskHome } from '@/components/ask/AskHome';
+import { AskDock } from '@/components/ask/AskDock';
 
 export const DesktopScreen = () => {
   const { apps } = useAppStore();
@@ -105,18 +107,6 @@ export const DesktopScreen = () => {
     window.requestAnimationFrame(runCleanup);
   }, [visitorType, desktopAppIds, containerSize.width, containerSize.height, cleanUpIcons, desktopApps]);
 
-  useEffect(() => {
-    if (visitorType !== 'recruiter') return;
-    if (desktopApps.length === 0) return;
-
-    const autoOpenId = 'portfolio';
-    const hasApp = desktopApps.some((app) => app.id === autoOpenId);
-    if (!hasApp) return;
-
-    window.setTimeout(() => {
-      openWindow(autoOpenId, 'Resume');
-    }, 0);
-  }, [desktopApps, openWindow, visitorType]);
 
   useEffect(() => {
     const applyAppHeight = () => {
@@ -166,7 +156,7 @@ export const DesktopScreen = () => {
       {/* Desktop Content Area (below TopBar) */}
       <div 
         ref={constraintsRef} 
-        className="absolute inset-0 top-8 z-10"
+        className={cn('absolute inset-0 top-8 z-10', currentTheme === 'default' && 'max-sm:hidden')}
         onPointerMove={(e) => {
           if (!dragRef.current) return;
           if (dragRef.current.pointerId !== e.pointerId) return;
@@ -239,9 +229,13 @@ export const DesktopScreen = () => {
         })}
       </div>
 
+      {currentTheme === 'default' && <AskHome />}
+
       <div className="absolute top-8 left-0 right-0 bottom-0 z-20 pointer-events-none">
          <WindowManager />
       </div>
+
+      {currentTheme === 'glassy' && <AskDock visibleAppIds={desktopApps.map((a) => a.id)} />}
     </div>
   );
 };

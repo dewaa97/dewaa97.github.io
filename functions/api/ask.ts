@@ -1,0 +1,50 @@
+import type { Env } from '../_lib/articles';
+import { corsPreflightResponse, errorResponse, jsonResponse, readJson } from '../_lib/response';
+import { buildSystemPrompt, SETTINGS_KEY, trimHistory, type AiSettings, type ChatMessage } from '../_lib/ai';
+import portfolio from '../../src/data/portfolio.json';
+import projects from '../../src/data/portfolio-projects.json';
+
+/** Public. Answers a visitor's question with OpenRouter. { fallback: true } tells the page to answer from local search. */
+export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
+  if (request.method === 'OPTIONS') return corsPreflightResponse();
+  if (request.method !== 'POST') return errorResponse('Method not allowed', 405);
+
+  const settings = env.AI_SETTINGS ? await env.AI_SETTINGS.get<AiSettings>(SETTINGS_KEY, 'json') : null;
+  if (!settings?.enabled || !settings.apiKey || !settings.model) return jsonResponse({ fallback: true });
+
+  const body = await readJson<{ messages?: ChatMessage[] }>(request).catch(() => ({ messages: [] }));
+  const history = trimHistory(Array.isArray(body.messages) ? body.messages : []);
+  if (history.length === 0 || history[history.length - 1].role !== 'user') return errorResponse('Ask a question first.');
+
+  const info = portfolio.personalInfo as { name: string; title: string; bio?: string };
+  const system = buildSystemPrompt({ name: info.name, title: info.title, summary: info.bio }, projects.projects, settings.extraPrompt);
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 25000);
+  try {
+    const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+      method: 'POST',
+      signal: controller.signal,
+      headers: {
+        Authorization: `Bearer ${settings.apiKey}`,
+        'Content-Type': 'application/json',
+        'HTTP-Referer': new URL(request.url).origin,
+        'X-Title': 'dewaa97',
+      },
+      body: JSON.stringify({
+        model: settings.model,
+        max_tokens: 400,
+        temperature: 0.4,
+        messages: [{ role: 'system', content: system }, ...history],
+      }),
+    });
+    if (!res.ok) return jsonResponse({ fallback: true, reason: `AI service answered ${res.status}` });
+    const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };
+    const answer = data.choices?.[0]?.message?.content?.trim();
+    return answer ? jsonResponse({ answer }) : jsonResponse({ fallback: true, reason: 'Empty answer' });
+  } catch {
+    return jsonResponse({ fallback: true, reason: 'AI service did not answer in time' });
+  } finally {
+    clearTimeout(timer);
+  }
+};

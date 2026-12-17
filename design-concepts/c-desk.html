@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept C · Work desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing:border-box; margin:0; }
+  body { height:100vh; overflow:hidden; font:15px/1.5 "Bricolage Grotesque", sans-serif; color:#1b1b1b;
+    background:#2f6b4f; }
+  /* felt desk mat: fine noise so it reads as a surface, not a flat fill */
+  body::before { content:""; position:fixed; inset:0; opacity:.35; pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"); }
+  .bar { position:relative; z-index:5; height:40px; display:flex; align-items:center; gap:20px; padding:0 18px; color:#fff; font-weight:600; }
+  .bar .name { font-weight:800; font-size:17px; letter-spacing:-.02em; } .bar .r { margin-left:auto; opacity:.85; }
+  .bar button { all:unset; cursor:pointer; opacity:.75; } .bar button.on { opacity:1; text-decoration:underline; text-underline-offset:6px; text-decoration-thickness:2px; }
+  .hello { position:absolute; left:28px; bottom:22px; color:#fff; z-index:1; }
+  .hello h1 { font-size:clamp(48px, 7vw, 108px); font-weight:800; letter-spacing:-.045em; line-height:.9; }
+  .hello p { font:700 26px "Caveat"; color:#ffd166; transform:rotate(-2deg); margin-top:8px; }
+  .card { position:absolute; width:210px; padding:14px 14px 16px; cursor:grab; user-select:none; z-index:2;
+    box-shadow:0 1px 0 rgba(0,0,0,.08), 0 14px 22px -10px rgba(0,0,0,.55); transition:box-shadow .15s; }
+  .card:active { cursor:grabbing; box-shadow:0 26px 40px -12px rgba(0,0,0,.6); }
+  .card .tape { position:absolute; top:-10px; left:50%; width:70px; height:20px; transform:translateX(-50%) rotate(-3deg); background:rgba(255,255,255,.55); }
+  .card .yr { font:700 20px "Caveat"; opacity:.75; }
+  .card h3 { font-size:24px; font-weight:800; letter-spacing:-.03em; line-height:1; margin:2px 0 6px; }
+  .card p { font-size:13px; line-height:1.35; }
+  .card .who { font-size:12px; margin-top:10px; opacity:.75; }
+  .card .ai { position:absolute; right:10px; top:10px; font:700 16px "Caveat"; background:#1b1b1b; color:#ffd166; padding:0 7px; border-radius:3px; transform:rotate(4deg); }
+  .sheet { position:fixed; right:24px; top:56px; bottom:24px; width:min(440px, 92vw); background:#fffdf7; z-index:10; padding:30px 30px; overflow:auto;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.6); transform:translateX(120%); transition:transform .35s cubic-bezier(.2,.8,.2,1); }
+  .sheet.open { transform:none; }
+  .sheet .x { position:absolute; right:16px; top:14px; font:700 28px "Caveat"; background:none; border:0; cursor:pointer; }
+  .sheet .stripe { height:8px; margin:-30px -30px 22px; }
+  .sheet h2 { font-size:44px; font-weight:800; letter-spacing:-.04em; line-height:.95; }
+  .sheet .sub { font-size:17px; margin:6px 0 16px; color:#444; }
+  .sheet dl { display:grid; grid-template-columns:90px 1fr; gap:6px 12px; font-size:14px; padding:14px 0; border-block:1.5px solid #1b1b1b; margin:14px 0 18px; }
+  .sheet dt { font:700 19px/1.1 "Caveat"; color:#666; } .sheet dd { overflow-wrap:anywhere; }
+  .sheet li { margin:6px 0 6px 18px; }
+  .stamp { display:inline-block; font:700 22px "Caveat"; border:2px solid; padding:0 10px; border-radius:6px; transform:rotate(-4deg); }
+</style>
+</head>
+<body>
+<div class="bar"><span class="name">dewaa97</span><span id="filters"></span><span class="r" id="clock"></span></div>
+<div id="desk"></div>
+<div class="hello"><h1>Dewa Fakha Shiva</h1><p>project manager, now building with AI at Flying Cape Technologies →</p></div>
+<aside class="sheet" id="sheet"></aside>
+<script>
+const S={live:'Live',public:'Public',internal:'Internal',poc:'Proof of concept','pending-launch':'Pending go-live',delivered:'Delivered'};
+const short=n=>n.replace(/^PT /,'').replace(/ (Technologies|International|Indonesia)$/,'');
+const tint=h=>{const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;const m=x=>Math.round(x+(255-x)*.78);return `rgb(${m(r)},${m(g)},${m(b)})`;};
+let all=[],emp=null,z=3;
+fetch('/src/data/portfolio-projects.json').then(r=>r.json()).then(d=>{all=d.projects.sort((a,b)=>b.sortDate.localeCompare(a.sortDate));draw();});
+function draw(){
+  const emps=[...new Set(all.map(p=>p.employer))];
+  filters.innerHTML=[['All',null]].concat(emps.map(e=>[short(e),e])).map(([l,v])=>`<button class="${emp===v?'on':''}" data-e="${v??''}">${l}</button>`).join(' &nbsp; ');
+  filters.querySelectorAll('button').forEach(b=>b.onclick=()=>{emp=b.dataset.e||null;draw();});
+  const list=all.filter(p=>!emp||p.employer===emp);
+  const W=innerWidth-260, cols=Math.max(3,Math.floor(W/235));
+  desk.innerHTML=list.map((p,i)=>{
+    const c=i%cols, r=Math.floor(i/cols), rot=((i*37)%9-4)*.9, x=30+c*235+((i*53)%28), y=62+r*178+((i*29)%22);
+    return `<div class="card" data-id="${p.id}" style="left:${x}px;top:${y}px;background:${tint(p.color)};transform:rotate(${rot}deg)">
+      <div class="tape"></div>${p.builtWithAi?'<span class="ai">AI-built</span>':''}<div class="yr">${p.sortDate.slice(0,4)}</div>
+      <h3>${p.title}</h3><p>${p.subtitle}</p><div class="who">${p.client}</div></div>`; }).join('');
+  desk.querySelectorAll('.card').forEach(drag);
+}
+function drag(el){
+  let sx,sy,ox,oy,moved;
+  el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;ox=el.offsetLeft;oy=el.offsetTop;moved=false;el.style.zIndex=++z;};
+  el.onpointermove=e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;el.style.left=ox+dx+'px';el.style.top=oy+dy+'px';};
+  el.onpointerup=()=>{sx=null;if(!moved)open(el.dataset.id);};
+}
+function open(id){
+  const p=all.find(x=>x.id===id);
+  sheet.innerHTML=`<div class="stripe" style="background:${p.color}"></div><button class="x" onclick="sheet.classList.remove('open')">×</button>
+   <span class="stamp" style="color:${p.color}">${S[p.status]||p.status}</span><h2 style="margin-top:14px">${p.title}</h2><p class="sub">${p.subtitle}</p>
+   <dl><dt>client</dt><dd>${p.client}</dd><dt>company</dt><dd>${p.employer}</dd><dt>role</dt><dd>${p.role}</dd><dt>when</dt><dd>${p.period||'—'}</dd></dl>
+   <p>${p.summary}</p><ul style="margin-top:12px">${p.highlights.map(h=>`<li>${h}</li>`).join('')}</ul>`;
+  sheet.classList.add('open');
+}
+const tick=()=>clock.textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});tick();setInterval(tick,30000);
+</script>
+</body>
+</html>

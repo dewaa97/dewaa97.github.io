@@ -20,50 +20,43 @@ interface ThemeState {
 export const useThemeStore = create<ThemeState>()(
   persist(
     (set) => ({
-      currentTheme: 'default',
-      setTheme: (theme) => set({ currentTheme: theme }),
+      currentTheme: 'glassy',
+      setTheme: (theme) => set({ currentTheme: theme, wallpaper: '' }),
       
       isDarkMode: false,
       toggleDarkMode: () => set((state) => ({ isDarkMode: !state.isDarkMode })),
       
-      wallpaper: 'radial-gradient(900px 700px at 20% 25%, rgba(111, 145, 255, 0.75), transparent 60%), radial-gradient(900px 700px at 80% 30%, rgba(255, 120, 203, 0.7), transparent 60%), radial-gradient(900px 700px at 60% 85%, rgba(95, 255, 198, 0.55), transparent 60%), linear-gradient(180deg, #0b1020, #0a0f18)',
+      wallpaper: '',
       setWallpaper: (url) => set({ wallpaper: url }),
       
       wallpaperPresets: [
-        'radial-gradient(900px 700px at 20% 25%, rgba(111, 145, 255, 0.75), transparent 60%), radial-gradient(900px 700px at 80% 30%, rgba(255, 120, 203, 0.7), transparent 60%), radial-gradient(900px 700px at 60% 85%, rgba(95, 255, 198, 0.55), transparent 60%), linear-gradient(180deg, #0b1020, #0a0f18)',
-        'radial-gradient(1200px 800px at 20% 20%, rgba(255, 105, 180, 0.5), transparent 55%), radial-gradient(900px 700px at 75% 35%, rgba(255, 200, 87, 0.6), transparent 60%), radial-gradient(1000px 900px at 55% 85%, rgba(62, 180, 255, 0.5), transparent 65%), linear-gradient(180deg, #f7efe3, #efe3d0)',
-        'linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.05)), repeating-linear-gradient(0deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 1px, transparent 1px, transparent 6px), linear-gradient(135deg, #f4f1ea, #f9f6ef)',
-        'repeating-conic-gradient(from 270deg at 50% 100%, #0b1f3a 0deg 12deg, #f6e6c8 12deg 24deg, #b8232a 24deg 36deg)',
+        'url(/wallpapers/marina-bay-blue-hour.jpg)',
+        'radial-gradient(rgba(20,22,28,0.08) 1px, transparent 1px) 0 0 / 22px 22px, #EEF0F3',
       ],
       addWallpaperPreset: (url) => set((state) => ({ wallpaperPresets: [...state.wallpaperPresets, url] })),
     }),
     {
-      name: 'theme-storage',
+      name: 'theme-storage-v4',
     }
   )
 );
 
 export const themes = {
   default: {
-    name: 'Default',
+    name: 'Ask',
     colors: {
-      background: 'bg-background',
+      background: 'bg-[#EEF0F3]',
       foreground: 'text-foreground',
-      windowBg: 'bg-background',
-      windowBorder: 'border-border',
-      topBarBg: 'bg-transparent',
-      topBarText: 'text-white',
+      windowBg: 'bg-white',
+      windowBorder: 'border-black/[0.08]',
+      topBarBg: 'bg-white/70 backdrop-blur-xl',
+      topBarText: 'text-[#14161c]',
     },
-    borderRadius: 'rounded-xl',
+    borderRadius: 'rounded-2xl',
     font: 'font-sans',
-    shadow: 'shadow-2xl',
-    wallpapers: [
-      'radial-gradient(900px 700px at 20% 25%, rgba(111, 145, 255, 0.75), transparent 60%), radial-gradient(900px 700px at 80% 30%, rgba(255, 120, 203, 0.7), transparent 60%), radial-gradient(900px 700px at 60% 85%, rgba(95, 255, 198, 0.55), transparent 60%), linear-gradient(180deg, #0b1020, #0a0f18)',
-      'radial-gradient(1200px 800px at 20% 20%, rgba(255, 105, 180, 0.5), transparent 55%), radial-gradient(900px 700px at 75% 35%, rgba(255, 200, 87, 0.6), transparent 60%), radial-gradient(1000px 900px at 55% 85%, rgba(62, 180, 255, 0.5), transparent 65%), linear-gradient(180deg, #f7efe3, #efe3d0)',
-      'linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.05)), repeating-linear-gradient(0deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 1px, transparent 1px, transparent 6px), linear-gradient(135deg, #f4f1ea, #f9f6ef)',
-      'repeating-conic-gradient(from 270deg at 50% 100%, #0b1f3a 0deg 12deg, #f6e6c8 12deg 24deg, #b8232a 24deg 36deg)',
-    ],
-    wallpaper: 'radial-gradient(900px 700px at 20% 25%, rgba(111, 145, 255, 0.75), transparent 60%), radial-gradient(900px 700px at 80% 30%, rgba(255, 120, 203, 0.7), transparent 60%), radial-gradient(900px 700px at 60% 85%, rgba(95, 255, 198, 0.55), transparent 60%), linear-gradient(180deg, #0b1020, #0a0f18)',
+    shadow: 'shadow-[0_30px_70px_-20px_rgba(20,22,40,0.45)]',
+    wallpapers: ['radial-gradient(rgba(20,22,28,0.08) 1px, transparent 1px) 0 0 / 22px 22px, #EEF0F3'],
+    wallpaper: 'radial-gradient(rgba(20,22,28,0.08) 1px, transparent 1px) 0 0 / 22px 22px, #EEF0F3',
     iconStyle: 'default',
   },
   retro: {
@@ -89,24 +82,20 @@ export const themes = {
     iconStyle: 'retro',
   },
   glassy: {
-    name: 'Glassy', 
+    name: 'Spatial',
     colors: {
       background: 'bg-transparent',
       foreground: 'text-foreground',
-      windowBg: 'bg-white/40 dark:bg-black/40 backdrop-blur-2xl',
-      windowBorder: 'border-white/20 dark:border-white/10',
-      topBarBg: 'bg-white/20 backdrop-blur-xl border-b border-white/10',
-      topBarText: 'text-foreground',
+      windowBg: 'bg-white/75 backdrop-blur-2xl backdrop-saturate-150',
+      windowBorder: 'border-white/60',
+      topBarBg: 'bg-black/20 backdrop-blur-xl',
+      topBarText: 'text-white',
     },
-    borderRadius: 'rounded-2xl',
-    font: 'font-sans tracking-tight',
-    shadow: 'shadow-xl shadow-black/5',
-    wallpapers: [
-      'radial-gradient(900px 700px at 20% 25%, rgba(111, 145, 255, 0.8), transparent 60%), radial-gradient(900px 700px at 80% 30%, rgba(255, 120, 203, 0.75), transparent 60%), radial-gradient(900px 700px at 60% 85%, rgba(95, 255, 198, 0.6), transparent 60%), linear-gradient(180deg, #0b1020, #0a0f18)',
-      'radial-gradient(800px 600px at 30% 30%, rgba(255, 255, 255, 0.35), transparent 70%), radial-gradient(1200px 900px at 70% 70%, rgba(120, 200, 255, 0.55), transparent 60%), linear-gradient(135deg, #0a0f1a, #121a2a)',
-      'radial-gradient(900px 700px at 40% 30%, rgba(255, 170, 120, 0.75), transparent 60%), radial-gradient(900px 700px at 75% 20%, rgba(170, 120, 255, 0.75), transparent 60%), radial-gradient(900px 700px at 60% 85%, rgba(120, 255, 220, 0.55), transparent 65%), linear-gradient(180deg, #0b1020, #0a0f18)',
-    ],
-    wallpaper: 'radial-gradient(900px 700px at 20% 25%, rgba(111, 145, 255, 0.8), transparent 60%), radial-gradient(900px 700px at 80% 30%, rgba(255, 120, 203, 0.75), transparent 60%), radial-gradient(900px 700px at 60% 85%, rgba(95, 255, 198, 0.6), transparent 60%), linear-gradient(180deg, #0b1020, #0a0f18)',
-    iconStyle: 'glassy', 
+    borderRadius: 'rounded-[22px]',
+    font: 'font-sans',
+    shadow: 'shadow-[0_40px_90px_-24px_rgba(0,0,30,0.75)]',
+    wallpapers: ['url(/wallpapers/marina-bay-blue-hour.jpg)'],
+    wallpaper: 'url(/wallpapers/marina-bay-blue-hour.jpg)',
+    iconStyle: 'glassy',
   }
 };

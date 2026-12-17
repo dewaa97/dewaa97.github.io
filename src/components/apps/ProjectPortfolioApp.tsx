@@ -1,306 +1,192 @@
-import React, { useCallback, useMemo, useState } from 'react';
-import {
-  Briefcase,
-  Sparkles,
-  ExternalLink,
-  Building2,
-  Calendar,
-  Tag,
-} from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { useAskStore } from '@/stores/askStore';
 import { cn } from '@/utils/cn';
 import portfolioData from '@/data/portfolio-projects.json';
-import {
-  CoverflowCarousel,
-  CoverflowSlide,
-} from '@/components/ui/coverflow-carousel';
-
-type PortfolioProject = {
-  id: string;
-  sectionId: string;
-  title: string;
-  subtitle: string;
-  client: string;
-  period: string;
-  sortDate: string;
-  status: string;
-  url?: string;
-  role: string;
-  colorFrom: string;
-  colorTo: string;
-  accent: string;
-  logo?: string;
-  logoClassName?: string;
-  logoBoxClassName?: string;
-  summary: string;
-  highlights: string[];
-  features: string[];
-  technologies: string[];
-};
-
-type Section = {
-  id: string;
-  label: string;
-  description: string;
-};
+import { employersOf, filterProjects, yearRange, type Project } from '@/lib/portfolio';
 
 const statusLabels: Record<string, string> = {
   live: 'Live',
   public: 'Public',
   internal: 'Internal',
-  poc: 'POC',
-  'pending-launch': 'Pending Launch',
+  poc: 'Proof of concept',
+  'pending-launch': 'Pending go-live',
+  'in-development': 'In development',
+  ongoing: 'Ongoing',
+  delivered: 'Delivered',
 };
 
-const statusColors: Record<string, string> = {
-  live: 'bg-green-500/15 text-green-600 dark:text-green-400',
-  public: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400',
-  internal: 'bg-amber-500/15 text-amber-700 dark:text-amber-400',
-  poc: 'bg-blue-500/15 text-blue-600 dark:text-blue-400',
-  'pending-launch': 'bg-violet-500/15 text-violet-600 dark:text-violet-400',
+/** How Dewa worked on it: freelance is not a company. */
+const engagement = (employer: string) => (employer === 'Freelance' ? 'Freelance, directly with the client' : `Full-time at ${employer}`);
+
+// Tabs use the short name; full legal names stay in the rows and details.
+const shortName = (name: string) => name.replace(/^PT /, '').replace(/ (Technologies|International|Indonesia)$/, '');
+
+const statusColor: Record<string, string> = {
+  live: '#16A34A',
+  public: '#16A34A',
+  ongoing: '#2563EB',
+  'pending-launch': '#D97706',
+  'in-development': '#D97706',
+  poc: '#7C3AED',
+  delivered: '#64748B',
+  internal: '#64748B',
 };
-
-function getMonogram(title: string): string {
-  const words = title.split(/\s+/).filter(Boolean);
-  if (words.length >= 2) {
-    return `${words[0][0]}${words[1][0]}`.toUpperCase();
-  }
-  return title.slice(0, 2).toUpperCase();
-}
-
-function projectToSlide(project: PortfolioProject): CoverflowSlide {
-  return {
-    alt: project.title,
-    title: project.title,
-    subtitle: project.subtitle,
-    colorFrom: project.colorFrom,
-    colorTo: project.colorTo,
-    accent: project.accent,
-    badge: statusLabels[project.status] ?? project.status,
-    client: project.client,
-    period: project.period,
-    monogram: project.logo ? undefined : getMonogram(project.title),
-    logo: project.logo,
-    logoClassName: project.logoClassName,
-    logoBoxClassName: project.logoBoxClassName,
-    meta: [
-      { label: 'Client', value: project.client },
-      { label: 'Period', value: project.period },
-      { label: 'Role', value: project.role },
-    ],
-  };
-}
 
 export const ProjectPortfolioApp = () => {
-  const sections = portfolioData.sections as Section[];
-  const allProjects = portfolioData.projects as PortfolioProject[];
+  const all = portfolioData.projects as Project[];
+  const employers = useMemo(() => employersOf(all), [all]);
+  const years = all.map((p) => p.sortDate.slice(0, 4)).sort();
+  const [firstYear, lastYear] = [years[0], years[years.length - 1]];
+  const [employer, setEmployer] = useState<string | null>(null);
+  const [aiOnly, setAiOnly] = useState(false);
+  const [openId, setOpenId] = useState<string | null>(null);
 
-  const [activeSectionId, setActiveSectionId] = useState(sections[0]?.id ?? '');
-  const [selectedIndex, setSelectedIndex] = useState(0);
+  // Opened from an answer card or the ribbon: show that project expanded.
+  const focus = useAskStore((s) => s.focus);
+  useEffect(() => {
+    if (!focus) return;
+    setEmployer(null);
+    setAiOnly(false);
+    setOpenId(focus.id);
+    // Wait for the window to mount before scrolling to the row.
+    const t = window.setTimeout(() => {
+      document.getElementById(`pf-${focus.id}`)?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }, 250);
+    return () => window.clearTimeout(t);
+  }, [focus]);
 
-  const sectionProjects = useMemo(() => {
-    return allProjects
-      .filter((p) => p.sectionId === activeSectionId)
-      .sort((a, b) => a.sortDate.localeCompare(b.sortDate));
-  }, [allProjects, activeSectionId]);
+  const projects = useMemo(() => filterProjects(all, { employer, aiOnly }), [all, employer, aiOnly]);
 
-  const slides = useMemo(
-    () => sectionProjects.map(projectToSlide),
-    [sectionProjects]
+  const tab = (label: string, count: number, value: string | null) => (
+    <button
+      key={label}
+      type="button"
+      aria-pressed={employer === value}
+      onClick={() => setEmployer(value)}
+      className={cn(
+        'py-3 border-b-2 -mb-px transition-colors',
+        employer === value ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'
+      )}
+    >
+      {label} <span className="tabular-nums opacity-60">{count}</span>
+    </button>
   );
 
-  const selectedProject = sectionProjects[selectedIndex] ?? sectionProjects[0];
-
-  const handleSectionChange = (sectionId: string) => {
-    setActiveSectionId(sectionId);
-    setSelectedIndex(0);
-  };
-
-  const handleSlideSelect = useCallback((index: number) => {
-    setSelectedIndex(index);
-  }, []);
-
-  const activeSection = sections.find((s) => s.id === activeSectionId);
-
   return (
-    <div className="h-full w-full bg-background overflow-y-auto">
-      <div className="max-w-3xl mx-auto p-4 sm:p-6 pb-10">
-        <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
-            <Briefcase size={20} />
-          </div>
-          <div>
-            <div className="text-2xl font-bold tracking-tight">
-              {portfolioData.meta.title}
-            </div>
-            <div className="mt-1 text-sm text-muted-foreground">
-              {portfolioData.meta.description}
-            </div>
-          </div>
+    <div className="pf h-full w-full overflow-y-auto bg-transparent text-foreground">
+      <header className="px-6 sm:px-10 pt-8 pb-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="font-display text-[44px] font-semibold tracking-[-0.025em] leading-none">Portfolio</h1>
+          <p className="mt-3 max-w-[60ch] text-sm text-muted-foreground">{portfolioData.meta.description}</p>
         </div>
+        <p className="text-xs uppercase tracking-wider text-muted-foreground">
+          {String(all.length).padStart(2, '0')} projects · {firstYear}–{lastYear}
+        </p>
+      </header>
 
-        <div className="mt-6 flex flex-wrap gap-2">
-          {sections.map((section) => (
-            <button
-              key={section.id}
-              type="button"
-              onClick={() => handleSectionChange(section.id)}
-              className={cn(
-                'px-4 py-2 rounded-xl text-sm font-medium transition-colors',
-                activeSectionId === section.id
-                  ? 'bg-primary text-primary-foreground shadow-sm'
-                  : 'bg-muted text-muted-foreground hover:text-foreground'
-              )}
-            >
-              {section.id === 'project-management' ? (
-                <span className="flex items-center gap-2">
-                  <Briefcase size={14} />
-                  {section.label}
+      <nav className="px-6 sm:px-10 flex flex-wrap items-center gap-x-6 border-y border-foreground/15 text-xs uppercase tracking-wider">
+        {tab('All', all.length, null)}
+        {employers.map((e) => tab(shortName(e.name), e.count, e.name))}
+        <button
+          type="button"
+          aria-pressed={aiOnly}
+          onClick={() => setAiOnly((v) => !v)}
+          className="ml-auto py-3 flex items-center gap-2 text-muted-foreground hover:text-foreground"
+        >
+          <span className={cn('size-3 border border-current', aiOnly && 'bg-primary border-primary')} />
+          Built with AI only
+        </button>
+      </nav>
+
+      <ol>
+        {projects.map((p, i) => {
+          const open = openId === p.id;
+          return (
+            <li key={p.id} id={`pf-${p.id}`} className="border-b border-foreground/15 scroll-mt-2">
+              <button
+                type="button"
+                aria-expanded={open}
+                onClick={() => setOpenId(open ? null : p.id)}
+                className="pf-row group w-full text-left px-6 sm:px-10 py-5 items-start gap-x-5 hover:bg-foreground/[0.03]"
+              >
+                <span className="pt-1.5 flex items-center gap-2 text-xs text-muted-foreground tabular-nums">
+                  <span aria-hidden className="h-5 w-1 rounded-full transition-all group-hover:h-7" style={{ background: p.color }} />
+                  {String(i + 1).padStart(2, '0')}
                 </span>
-              ) : (
-                <span className="flex items-center gap-2">
-                  <Sparkles size={14} />
-                  {section.label}
+                <span className="pf-hide-sm pt-1.5 text-xs text-muted-foreground tabular-nums leading-snug">{yearRange(p)}</span>
+                <span className="min-w-0">
+                  <span className="font-display text-xl sm:text-[22px] font-semibold tracking-[-0.015em]">{p.title}</span>
+                  {p.builtWithAi && (
+                    <span className="ml-2 align-middle text-[10px] uppercase tracking-wider text-primary">built with AI</span>
+                  )}
+                  <span className="mt-0.5 block text-sm text-muted-foreground text-pretty">{p.subtitle}</span>
                 </span>
-              )}
-            </button>
-          ))}
-        </div>
+                <span className="pf-hide-sm text-sm leading-snug text-pretty">
+                  {p.client}
+                  <span className="mt-1 block text-[11px] uppercase tracking-wider leading-relaxed text-muted-foreground">
+                    {p.client === p.employer ? 'Internal product' : p.employer}
+                  </span>
+                </span>
+                <span className="pt-1.5 text-[11px] uppercase tracking-wider flex items-center gap-2 justify-end text-right">
+                  <span className="size-2 rounded-full" style={{ background: statusColor[p.status] ?? '#64748B' }} />
+                  <span className="pf-hide-sm">{statusLabels[p.status] ?? p.status}</span>
+                </span>
+              </button>
 
-        {activeSection && (
-          <p className="mt-3 text-xs text-muted-foreground leading-relaxed">
-            {activeSection.description}
-          </p>
-        )}
-
-        {slides.length > 0 ? (
-          <section className="mt-8 rounded-2xl border border-border bg-card/50 p-4 sm:p-6">
-            <CoverflowCarousel
-              key={activeSectionId}
-              slides={slides}
-              showCaption
-              showNavigation
-              showPagination
-              label={`${activeSection?.label ?? 'Projects'} carousel`}
-              onSlideSelect={handleSlideSelect}
-              cardWidth="clamp(160px, 28vw, 240px)"
-            />
-          </section>
-        ) : (
-          <div className="mt-8 text-center text-sm text-muted-foreground py-12">
-            No projects in this section yet.
-          </div>
-        )}
-
-        {selectedProject && (
-          <section className="mt-6 rounded-2xl border border-border bg-card p-4 sm:p-6 space-y-5">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <div className="flex items-center gap-2 flex-wrap">
-                  <h2 className="text-xl font-semibold">{selectedProject.title}</h2>
-                  <span
-                    className={cn(
-                      'px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider',
-                      statusColors[selectedProject.status] ?? 'bg-muted text-muted-foreground'
+              {open && (
+                <div className="px-6 sm:px-10 pb-8 pt-2 pf-detail grid gap-8">
+                  <div>
+                    <p className="text-base leading-relaxed max-w-[62ch]">{p.summary}</p>
+                    <ul className="mt-5 space-y-2 text-sm text-muted-foreground max-w-[62ch]">
+                      {p.highlights.map((h) => (
+                        <li key={h} className="grid grid-cols-[1.25rem_1fr]">
+                          <span aria-hidden>—</span>
+                          {h}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <dl className="text-xs grid grid-cols-[6rem_minmax(0,1fr)] gap-x-3 gap-y-2.5 content-start [&_dd]:break-words [&_dd]:leading-relaxed">
+                    <dt className="uppercase tracking-wider text-muted-foreground">Client</dt>
+                    <dd>{p.client}</dd>
+                    <dt className="uppercase tracking-wider text-muted-foreground">Engagement</dt>
+                    <dd>{engagement(p.employer)}</dd>
+                    <dt className="uppercase tracking-wider text-muted-foreground">Role</dt>
+                    <dd>{p.role}</dd>
+                    {p.period && (
+                      <>
+                        <dt className="uppercase tracking-wider text-muted-foreground">Period</dt>
+                        <dd>{p.period}</dd>
+                      </>
                     )}
-                  >
-                    {statusLabels[selectedProject.status] ?? selectedProject.status}
-                  </span>
+                    <dt className="uppercase tracking-wider text-muted-foreground">Status</dt>
+                    <dd>{statusLabels[p.status] ?? p.status}</dd>
+                    {p.technologies.length > 0 && (
+                      <>
+                        <dt className="uppercase tracking-wider text-muted-foreground">Stack</dt>
+                        <dd>{p.technologies.join(' / ')}</dd>
+                      </>
+                    )}
+                    {p.url && (
+                      <>
+                        <dt className="uppercase tracking-wider text-muted-foreground">Site</dt>
+                        <dd>
+                          <a href={p.url} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">
+                            {p.url.replace(/^https?:\/\//, '')} ↗
+                          </a>
+                        </dd>
+                      </>
+                    )}
+                  </dl>
                 </div>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {selectedProject.subtitle}
-                </p>
-              </div>
-              {selectedProject.url && (
-                <a
-                  href={selectedProject.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary/90 transition-colors shrink-0"
-                >
-                  <ExternalLink size={14} />
-                  Visit site
-                </a>
               )}
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="rounded-xl border border-border bg-background/60 p-3">
-                <div className="flex items-center gap-1.5 text-muted-foreground text-[10px] font-semibold uppercase tracking-wider mb-1">
-                  <Building2 size={12} />
-                  Client
-                </div>
-                <p className="text-xs font-medium">{selectedProject.client}</p>
-              </div>
-              <div className="rounded-xl border border-border bg-background/60 p-3">
-                <div className="flex items-center gap-1.5 text-muted-foreground text-[10px] font-semibold uppercase tracking-wider mb-1">
-                  <Calendar size={12} />
-                  Period
-                </div>
-                <p className="text-xs font-medium">{selectedProject.period}</p>
-              </div>
-              <div className="rounded-xl border border-border bg-background/60 p-3">
-                <div className="flex items-center gap-1.5 text-muted-foreground text-[10px] font-semibold uppercase tracking-wider mb-1">
-                  <Tag size={12} />
-                  Role
-                </div>
-                <p className="text-xs font-medium">{selectedProject.role}</p>
-              </div>
-            </div>
-
-            <div>
-              <div className="text-sm font-semibold mb-2">Overview</div>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {selectedProject.summary}
-              </p>
-            </div>
-
-            <div>
-              <div className="text-sm font-semibold mb-2">Key deliverables</div>
-              <ul className="space-y-1.5">
-                {selectedProject.highlights.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-2 text-sm text-muted-foreground"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <div className="text-sm font-semibold mb-2">Features</div>
-              <div className="flex flex-wrap gap-2">
-                {selectedProject.features.map((feature) => (
-                  <span
-                    key={feature}
-                    className="px-2.5 py-1 rounded-lg bg-muted text-[11px] font-medium text-muted-foreground"
-                  >
-                    {feature}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {selectedProject.technologies.length > 0 && (
-              <div>
-                <div className="text-sm font-semibold mb-2">Technologies</div>
-                <div className="flex flex-wrap gap-2">
-                  {selectedProject.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2.5 py-1 rounded-lg bg-primary/10 text-[11px] font-medium text-primary"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
-          </section>
-        )}
-      </div>
+            </li>
+          );
+        })}
+      </ol>
+      {projects.length === 0 && (
+        <p className="px-6 sm:px-10 py-12 text-sm text-muted-foreground">No AI-built projects at this company.</p>
+      )}
     </div>
   );
 };

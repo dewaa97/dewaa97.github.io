@@ -1,36 +1,19 @@
 {
   "meta": {
     "title": "Portfolio",
-    "description": "Selected projects managed as a project manager and delivered with full AI-assisted development."
+    "description": "Projects I ran as project manager. Since 2026 at Flying Cape Technologies I also build them, with AI doing the typing."
   },
-  "sections": [
-    {
-      "id": "project-management",
-      "label": "Managed as Project Manager",
-      "description": "End-to-end delivery across web, mobile, and internal enterprise systems."
-    },
-    {
-      "id": "ai-assisted",
-      "label": "PM + AI-Assisted Development",
-      "description": "Owned product direction and shipped production-ready builds using AI orchestration."
-    }
-  ],
   "projects": [
     {
       "id": "zonasea",
-      "sectionId": "project-management",
       "title": "Zonasea",
       "subtitle": "Cargo & Vessel Marketplace",
-      "client": "Zonasea",
+      "client": "PT Global Solusi Maritim",
       "period": "May 2019 – Jul 2021",
       "sortDate": "2019-05",
       "status": "public",
       "url": "https://zonasea.com",
-      "role": "Project Manager",
-      "colorFrom": "#0369a1",
-      "colorTo": "#1e3a8a",
-      "accent": "#38bdf8",
-      "logo": "/portfolio-logos/zonasea.png",
+      "role": "Project manager",
       "summary": "Web product connecting cargo owners with vessel owners — chat, bidding, GPS tracking, document management, and ship join approvals.",
       "highlights": [
         "Marketplace matching cargo owners and vessel owners",
@@ -38,22 +21,20 @@
         "GPS tracking and document management",
         "Ship join approval flows"
       ],
-      "features": ["Web App", "Marketplace", "GPS Tracking", "Chat", "Bidding", "Document Management"],
-      "technologies": []
+      "technologies": [],
+      "employer": "Freelance",
+      "builtWithAi": false,
+      "color": "#0369a1"
     },
     {
       "id": "custody-app",
-      "sectionId": "project-management",
       "title": "Custody App",
       "subtitle": "JTII Internal Document Control",
       "client": "JTrust Investment Indonesia (JTII)",
       "period": "Dec 2021 – Feb 2022",
       "sortDate": "2021-12",
       "status": "internal",
-      "role": "Project Manager",
-      "colorFrom": "#047857",
-      "colorTo": "#0f172a",
-      "accent": "#34d399",
+      "role": "Project manager",
       "summary": "Internal app for managing inbound and outbound documents. Access restricted to office network and location — usable only on-site via company Wi‑Fi.",
       "highlights": [
         "Web admin + Android (APK, not on Play Store)",
@@ -61,22 +42,20 @@
         "Document custody tracking for JTII operations",
         "Delivered after successful stakeholder rollout"
       ],
-      "features": ["Android App", "Web Admin", "Office-Only Access", "Location Gate", "Document Custody"],
-      "technologies": []
+      "technologies": [],
+      "employer": "Freelance",
+      "builtWithAi": false,
+      "color": "#047857"
     },
     {
       "id": "survey-app",
-      "sectionId": "project-management",
       "title": "Survey App",
       "subtitle": "JTII Field Survey Platform",
       "client": "JTrust Investment Indonesia (JTII)",
       "period": "Dec 2021 – Feb 2022 · CR May – Oct 2022",
       "sortDate": "2021-12",
       "status": "internal",
-      "role": "Project Manager",
-      "colorFrom": "#d97706",
-      "colorTo": "#292524",
-      "accent": "#fbbf24",
+      "role": "Project manager",
       "summary": "Repeat order after Custody App. Surveyors capture field data, photos, and coordinates for collateral valuation analysis by admins.",
       "highlights": [
         "Web admin + mobile for field surveyors",
@@ -85,24 +64,20 @@
         "Change request phase: May – Oct 2022",
         "Internal APK distribution; API hosted on JTII office network"
       ],
-      "features": ["Android App", "Web Admin", "GPS Capture", "Photo Capture", "Collateral Valuation"],
-      "technologies": []
+      "technologies": [],
+      "employer": "Freelance",
+      "builtWithAi": false,
+      "color": "#d97706"
     },
     {
       "id": "mandai-living-schedule",
-      "sectionId": "ai-assisted",
       "title": "Mandai Living Schedule",
       "subtitle": "Schedule & Resources Management POC",
-      "client": "Mandai / Flying Cape",
+      "client": "Mandai Wildlife Group",
       "period": "Jun 2026 – Aug 2026",
       "sortDate": "2026-06",
       "status": "poc",
-      "role": "PM + Full AI Orchestration",
-      "colorFrom": "#0a5c36",
-      "colorTo": "#0a2e0e",
-      "accent": "#127a48",
-      "logo": "/portfolio-logos/mandai.ico",
-      "logoClassName": "size-14 object-contain",
+      "role": "Project manager · built with AI",
       "summary": "POC for managing venues, personnel, and programmes. Schools can find available venues and staff based on programme type and attendee count.",
       "highlights": [
         "Venue, personnel, and programme management",
@@ -110,24 +85,25 @@
         "Built rapidly with AI-assisted development",
         "Awaiting Mandai implementation decision — not yet live"
       ],
-      "features": ["Venue Management", "Personnel Scheduling", "Programme Booking", "Availability Matching"],
-      "technologies": ["Next.js", "PostgreSQL", "Vercel", "Supabase"]
+      "technologies": [
+        "Next.js",
+        "PostgreSQL",
+        "Vercel",
+        "Supabase"
+      ],
+      "employer": "Flying Cape Technologies",
+      "builtWithAi": true,
+      "color": "#0a5c36"
     },
     {
       "id": "sgbc-ai",
-      "sectionId": "ai-assisted",
       "title": "SGBC AI Implementation",
       "subtitle": "Document Review Automation",
-      "client": "SGBC / Flying Cape",
+      "client": "SGBC",
       "period": "Jul 2026 – Aug 2026",
       "sortDate": "2026-07",
       "status": "poc",
-      "role": "PM + Full AI Orchestration",
-      "colorFrom": "#42896b",
-      "colorTo": "#1a3d2f",
-      "accent": "#5eba93",
-      "logo": "/portfolio-logos/sgbc.png",
-      "logoClassName": "size-16 object-contain",
+      "role": "Project manager · built with AI",
       "summary": "POC to automate membership document review using Gemini — extracting content and applying dynamic prompts to approve or reject applications in minutes instead of days.",
       "highlights": [
         "AI review for high-volume membership applications",
@@ -136,52 +112,55 @@
         "Reduced multi-day review cycles to minutes",
         "Go-live timeline still under discussion"
       ],
-      "features": ["Document Review", "Dynamic Prompts", "Application Workflow", "Extraction Pipeline"],
-      "technologies": ["Next.js", "PostgreSQL", "AWS Amplify", "AWS RDS", "AWS S3", "Gemini AI"]
+      "technologies": [
+        "Next.js",
+        "PostgreSQL",
+        "AWS Amplify",
+        "AWS RDS",
+        "AWS S3",
+        "Gemini AI"
+      ],
+      "employer": "Flying Cape Technologies",
+      "builtWithAi": true,
+      "color": "#42896b"
     },
     {
       "id": "saaa-website",
-      "sectionId": "ai-assisted",
       "title": "SAAA Website Revamp",
       "subtitle": "Full CMS + Dynamic Microsites",
-      "client": "SAAA / Flying Cape",
+      "client": "SAAA",
       "period": "Jun 2026 – Oct 2026",
       "sortDate": "2026-06",
-      "status": "pending-launch",
-      "role": "PM + Full AI Orchestration",
-      "colorFrom": "#c41e3a",
-      "colorTo": "#9b1b2f",
-      "accent": "#f87171",
-      "logo": "/portfolio-logos/saaa.png",
-      "logoClassName": "max-h-11 w-auto object-contain",
-      "logoBoxClassName": "bg-white/95",
+      "status": "live",
+      "role": "Project manager · built with AI",
       "summary": "Complete website redesign and rebuild with dynamic content — partners, members, articles, publications, council content, and nested microsites. Full admin with RBAC and audit trail.",
       "highlights": [
         "End-to-end design mockups through production build",
         "Dynamic logos, partners, members, articles, flipbooks",
         "Member council content + in-site microsites",
-        "Web admin with RBAC and full audit trail",
-        "Development completed Aug 2026 — awaiting go-live date"
+        "Web admin with RBAC and full audit trail"
       ],
-      "features": ["CMS", "RBAC", "Audit Trail", "Microsites", "Dynamic Content", "Flipbooks"],
-      "technologies": ["Next.js", "PostgreSQL", "AWS Amplify", "AWS RDS", "AWS S3", "TypeScript"]
+      "technologies": [
+        "Next.js",
+        "PostgreSQL",
+        "AWS Amplify",
+        "AWS RDS",
+        "AWS S3",
+        "TypeScript"
+      ],
+      "employer": "Flying Cape Technologies",
+      "builtWithAi": true,
+      "color": "#c41e3a"
     },
     {
       "id": "saaa-permit-payment",
-      "sectionId": "ai-assisted",
       "title": "SAAA Permit & Payment",
       "subtitle": "Cargo Permit Forms + Stripe",
-      "client": "SAAA / Flying Cape",
+      "client": "SAAA",
       "period": "Jun 2026 – Oct 2026",
       "sortDate": "2026-06",
-      "status": "pending-launch",
-      "role": "PM + Full AI Orchestration",
-      "colorFrom": "#c41e3a",
-      "colorTo": "#7f1d1d",
-      "accent": "#fca5a5",
-      "logo": "/portfolio-logos/saaa.png",
-      "logoClassName": "max-h-11 w-auto object-contain",
-      "logoBoxClassName": "bg-white/95",
+      "status": "live",
+      "role": "Project manager · built with AI",
       "summary": "Companion to the SAAA website — permit origin cargo forms, neutral airway bills, barcode labels, dynamic member/non-member pricing, Stripe payments, and reporting.",
       "highlights": [
         "Permit origin cargo + neutral airway bill workflows",
@@ -190,8 +169,271 @@
         "Stripe payment integration + reporting dashboard",
         "User login and web admin for operations"
       ],
-      "features": ["Permit Forms", "Airway Bills", "Barcode Labels", "Dynamic Pricing", "Reporting", "User Auth"],
-      "technologies": ["Next.js", "PostgreSQL", "AWS Amplify", "AWS RDS", "AWS S3", "Stripe", "TypeScript"]
+      "technologies": [
+        "Next.js",
+        "PostgreSQL",
+        "AWS Amplify",
+        "AWS RDS",
+        "AWS S3",
+        "Stripe",
+        "TypeScript"
+      ],
+      "employer": "Flying Cape Technologies",
+      "builtWithAi": true,
+      "color": "#c41e3a"
+    },
+    {
+      "id": "ippe",
+      "title": "IPPE",
+      "subtitle": "Intelligent Prospect & Partner Engagement",
+      "client": "Flying Cape Technologies",
+      "employer": "Flying Cape Technologies",
+      "period": "Oct 2026 – Dec 2026",
+      "sortDate": "2026-10",
+      "status": "live",
+      "builtWithAi": true,
+      "role": "Project manager · built with AI",
+      "summary": "Platform for the full partner cycle: companies and their dossiers, interactions, campaigns, agreements, packages, invoices and follow-up cadence, in one place instead of trackers and spreadsheets.",
+      "highlights": [
+        "16 modules and 34 pages, each with its own help section and tutorial videos",
+        "Email templates and campaigns built from live data",
+        "Agreements, packages and invoices tied to each company",
+        "Roles, audit trail and change log"
+      ],
+      "technologies": [
+        "Next.js",
+        "PostgreSQL",
+        "Prisma",
+        "AWS S3",
+        "Sentry"
+      ],
+      "color": "#0F766E"
+    },
+    {
+      "id": "wiki",
+      "title": "Wiki",
+      "subtitle": "Internal replacement for Confluence",
+      "client": "Flying Cape Technologies",
+      "employer": "Flying Cape Technologies",
+      "period": "Oct 2026 – Dec 2026",
+      "sortDate": "2026-10",
+      "status": "live",
+      "builtWithAi": true,
+      "role": "Project manager · built with AI",
+      "summary": "Self-hosted company wiki built to match the Confluence features the team actually used, then migrated off Confluence with pages, attachments, comments and likes carried over.",
+      "highlights": [
+        "Editor at Confluence parity: tables, task lists, code blocks, page icons and covers",
+        "Migration of the existing Confluence spaces, attachments and comments",
+        "MCP access so AI agents can search and write pages",
+        "Trash before purge, dark mode, keyboard accessible"
+      ],
+      "technologies": [
+        "Next.js",
+        "PostgreSQL",
+        "Drizzle",
+        "Better Auth",
+        "AWS S3"
+      ],
+      "color": "#4338CA"
+    },
+    {
+      "id": "hris",
+      "title": "HRIS",
+      "subtitle": "HR and payroll system",
+      "client": "Flying Cape Technologies",
+      "employer": "Flying Cape Technologies",
+      "period": "Dec 2026 – present",
+      "sortDate": "2026-12",
+      "status": "pending-launch",
+      "builtWithAi": true,
+      "role": "Project manager · built with AI",
+      "summary": "Internal HRIS for about 50 staff in Singapore and Indonesia, replacing the HR and payroll spreadsheets. Leave and public holidays also cover Malaysia and India.",
+      "highlights": [
+        "Employee records, salary history, documents with expiry reminders, org chart",
+        "Leave, holidays and approvals across four countries",
+        "Singapore payroll and reimbursements",
+        "Onboarding, offboarding, assets, performance, recruitment, self-service"
+      ],
+      "technologies": [
+        "Next.js",
+        "PostgreSQL",
+        "Drizzle",
+        "Better Auth"
+      ],
+      "color": "#B45309"
+    },
+    {
+      "id": "kiddo-school-ops",
+      "title": "Kiddo School Ops",
+      "subtitle": "Internal operations for Kiddo, a Flying Cape Technologies acquisition",
+      "client": "Kiddo",
+      "employer": "Flying Cape Technologies",
+      "period": "Sep 2026 – Dec 2026",
+      "sortDate": "2026-09",
+      "status": "live",
+      "builtWithAi": true,
+      "role": "Project manager · built with AI",
+      "summary": "Internal admin tool for Kiddo after Flying Cape Technologies acquired it: school programme deals, teacher allocation, attendance and reports.",
+      "highlights": [
+        "Deals, schools, programmes and teacher allocation",
+        "Attendance and session reports",
+        "Teacher travel distance by motorbike route"
+      ],
+      "technologies": [
+        "Next.js",
+        "PostgreSQL",
+        "Prisma",
+        "AWS S3"
+      ],
+      "color": "#DB2777"
+    },
+    {
+      "id": "aisp-taconnect",
+      "title": "AiSP",
+      "subtitle": "Association management system (CRM)",
+      "client": "Association of Information Security Professionals",
+      "employer": "Flying Cape Technologies",
+      "period": "Feb 2024 – present",
+      "sortDate": "2024-02",
+      "status": "live",
+      "builtWithAi": false,
+      "role": "Project manager",
+      "summary": "CRM for applicant registration: verification, clarification, payments, and membership cards that work with Google Wallet and Apple Wallet.",
+      "highlights": [
+        "Requirements gathered and clarified for developers, resources and timeline managed",
+        "Membership cards for Google Wallet and Apple Wallet",
+        "Change request for credit card admin fees",
+        "Live; now in post-launch maintenance"
+      ],
+      "technologies": [],
+      "color": "#0E7490"
+    },
+    {
+      "id": "ipas-taconnect",
+      "title": "IPAS",
+      "subtitle": "Association management system (CRM)",
+      "client": "Insolvency Practitioners Association of Singapore",
+      "employer": "Flying Cape Technologies",
+      "period": "Oct 2024 – present",
+      "sortDate": "2024-10",
+      "status": "live",
+      "builtWithAi": false,
+      "role": "Project manager",
+      "summary": "CRM for applicant registration with multi-level verification by the membership team, the admission committee and the board, plus clarification requests, payments and membership certificates. Also a new website.",
+      "highlights": [
+        "Requirements gathered with the membership and events teams and clarified for developers",
+        "Multi-level approval: membership team, admission committee, board committee",
+        "Payments and generated membership certificates",
+        "Website mockups, mobile view and email templates through three review rounds",
+        "Live; now in post-launch maintenance"
+      ],
+      "technologies": [],
+      "color": "#1D4ED8"
+    },
+    {
+      "id": "scal",
+      "title": "SCAL",
+      "subtitle": "Association management system (CRM)",
+      "client": "Singapore Construction Association Limited",
+      "employer": "Flying Cape Technologies",
+      "period": "Feb 2024 – present",
+      "sortDate": "2024-02",
+      "status": "live",
+      "builtWithAi": false,
+      "role": "Project manager",
+      "summary": "Joined mid-way to run requirement discussions and support the CRM rollout for member registration, approval, payment and certificates, then post-launch support.",
+      "highlights": [
+        "Requirement discussions and clarification with developers",
+        "Member registration, approval, payment and certificate generation",
+        "Post-launch issue coordination and client reporting",
+        "Change requests for slot booking"
+      ],
+      "technologies": [],
+      "color": "#CA8A04"
+    },
+    {
+      "id": "sfc",
+      "title": "SFC",
+      "subtitle": "Association management system (CRM)",
+      "client": "Singapore Fashion Council",
+      "employer": "Flying Cape Technologies",
+      "period": "Sep 2023 – present",
+      "sortDate": "2023-09",
+      "status": "live",
+      "builtWithAi": false,
+      "role": "Project manager",
+      "summary": "Verified requirements for the development team, led UAT through go-live, trained end users and handled post-launch support.",
+      "highlights": [
+        "Requirement verification and clarification for developers",
+        "UAT through go-live",
+        "End-user training",
+        "Post-launch issue coordination and client reporting"
+      ],
+      "technologies": [],
+      "color": "#9F1239"
+    },
+    {
+      "id": "krowdz",
+      "title": "Krowdz",
+      "subtitle": "Event management system with custom microsites",
+      "client": "Hyundai Motor, Djarum Superlive",
+      "employer": "PT Xylo Solusi Indonesia",
+      "period": "May 2022 – Dec 2022",
+      "sortDate": "2022-05",
+      "status": "delivered",
+      "builtWithAi": false,
+      "role": "Project manager",
+      "summary": "Rolled out Krowdz, an event management system with a microsite built for each client: Hyundai Motor for a new car launch campaign, Hyundai's factory for factory visits, and Djarum Superlive for its event at Jakarta Fair (PRJ).",
+      "highlights": [
+        "Requirements confirmed with clients and clarified for developers",
+        "Custom microsite per event",
+        "Training, go-live and ongoing support",
+        "Low-fidelity mockups for the UI/UX team and a redesign before launch"
+      ],
+      "technologies": [],
+      "color": "#7C3AED"
+    },
+    {
+      "id": "kkbsk",
+      "title": "KKBSK",
+      "subtitle": "Vehicle credit sales kit, built from scratch",
+      "client": "BCA Finance",
+      "employer": "PT Jari Solusi International",
+      "period": "Feb 2018 – May 2022",
+      "sortDate": "2018-02",
+      "status": "delivered",
+      "builtWithAi": false,
+      "role": "Technical consultant, then project manager",
+      "summary": "Kredit Kendaraan Bermotor Sales Kit for BCA Finance, built from scratch. Helped gather requirements with business and system analysts, assigned development work with the tech lead, and negotiated man-day effort with the project owner.",
+      "highlights": [
+        "Requirements with business and system analysts",
+        "Team assignment with the tech lead",
+        "Man-day negotiation with the project owner"
+      ],
+      "technologies": [],
+      "color": "#1E40AF"
+    },
+    {
+      "id": "jari-collection",
+      "title": "Jari Collection",
+      "subtitle": "Web and mobile debt collection product",
+      "client": "Multi-finance, fintech, banks and BPR",
+      "employer": "PT Jari Solusi International",
+      "period": "Feb 2018 – May 2022",
+      "sortDate": "2018-03",
+      "status": "delivered",
+      "builtWithAi": false,
+      "role": "Technical consultant, then project manager",
+      "summary": "Rolled out Jari Collection, a web and mobile debt collection product, for multi-finance companies, fintech companies, private banks, state-owned banks and rural banks (BPR). Moved from supporting sales to presales, then led each rollout from start to finish, from 2018 until I left in 2022.",
+      "highlights": [
+        "Clients across multi-finance, fintech, private banks, state-owned banks and BPR",
+        "Presales: product walkthroughs and requirement gathering",
+        "Rollouts led from kickoff to completion",
+        "Train-the-trainer sessions and post-sales support",
+        "Server provisioning and quarterly health checks per client"
+      ],
+      "technologies": [],
+      "color": "#15803D"
     }
   ]
 }

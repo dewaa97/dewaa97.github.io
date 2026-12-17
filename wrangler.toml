@@ -13,5 +13,12 @@ pages_build_output_dir = "dist"
 # database_id = "<your-database-id>"
 # migrations_dir = "migrations"
 
+# AI settings (OpenRouter key + model), one JSON entry. Create once:
+#   npx wrangler kv namespace create AI_SETTINGS
+# then paste the id below and bind AI_SETTINGS to it in the Pages project settings too.
+# [[kv_namespaces]]
+# binding = "AI_SETTINGS"
+# id = "<your-kv-namespace-id>"
+
 [vars]
 # Set ADMIN_PASSWORD in Cloudflare dashboard or via `wrangler secret put ADMIN_PASSWORD`

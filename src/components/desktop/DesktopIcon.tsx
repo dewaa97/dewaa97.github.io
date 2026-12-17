@@ -10,6 +10,26 @@ import {
   RetroPersonalIcon,
 } from '@/components/icons/RetroLinealIcons';
 
+// Short file-type style codes for the paper desk icons.
+const deskCode: Record<string, string> = {
+  readme: 'txt',
+  portfolio: 'cv',
+  'project-portfolio': 'work',
+  toolbox: 'tools',
+  'admin-editor': 'edit',
+  settings: 'cfg',
+  'ai-settings': 'ai',
+};
+
+const deskColor: Record<string, string> = {
+  readme: '#22C55E',
+  portfolio: '#F97316',
+  'project-portfolio': '#FACC15',
+  toolbox: '#EC4899',
+  'admin-editor': '#06B6D4',
+  settings: '#A78BFA',
+};
+
 interface DesktopIconProps {
   app: App;
 }
@@ -89,24 +109,19 @@ export const DesktopIcon = ({ app }: DesktopIconProps) => {
             />
           )}
         </div>
+      ) : isGlassy ? (
+        <div className="w-12 h-12 flex items-center justify-center transition-transform duration-200 group-hover:scale-105 bg-white/20 backdrop-blur-xl border border-white/30 rounded-[18px] shadow-lg">
+          <app.icon size={30} strokeWidth={1} className="text-white drop-shadow-md" />
+        </div>
       ) : (
         <div
-          className={cn(
-            'w-12 h-12 flex items-center justify-center transition-transform duration-200 group-hover:scale-105',
-            isGlassy
-              ? 'bg-white/20 backdrop-blur-xl border border-white/30 rounded-[18px] shadow-lg'
-              : 'bg-white dark:bg-zinc-800 rounded-xl shadow-md text-foreground'
-          )}
+          aria-hidden
+          className="relative w-11 h-14 bg-white text-foreground shadow-[0_6px_14px_-4px_rgba(10,20,80,0.6)] transition-transform duration-150 group-hover:-translate-y-0.5 [clip-path:polygon(0_0,calc(100%-12px)_0,100%_12px,100%_100%,0_100%)]"
         >
-          <app.icon
-            size={isGlassy ? 30 : 28}
-            strokeWidth={isGlassy ? 1 : 1.5}
-            className={cn(
-              isGlassy
-                ? 'text-white drop-shadow-md'
-                : 'text-blue-500 dark:text-blue-400'
-            )}
-          />
+          <span className="absolute right-0 top-0 size-3" style={{ background: deskColor[app.id] ?? '#F97316' }} />
+          <span className="absolute left-1.5 bottom-1.5 font-mono text-[9px] font-medium uppercase leading-none">
+            {deskCode[app.id] ?? app.title.slice(0, 4)}
+          </span>
         </div>
       )}
       <span className={cn(
@@ -115,7 +130,9 @@ export const DesktopIcon = ({ app }: DesktopIconProps) => {
             ? (isDarkMode
                 ? 'text-white font-[IBM_Plex_Sans] font-semibold drop-shadow-sm'
                 : 'text-[#111111] font-[IBM_Plex_Sans] font-semibold drop-shadow-sm')
-            : 'text-white drop-shadow-md bg-black/20 group-hover:bg-black/40'
+            : isGlassy
+              ? 'text-white drop-shadow-md bg-black/20 group-hover:bg-black/40'
+              : 'text-[#14161c] group-hover:bg-white'
       )}>
         {app.title}
       </span>
