@@ -24,7 +24,8 @@ export function localAnswer(question: string, projects: Project[]): AskAnswer {
       const score = terms.reduce((s, t) => s + (strong.includes(t) ? 3 : 0) + (weak.includes(t) ? 1 : 0), 0);
       return { p, score };
     })
-    .filter((x) => x.score > 0)
+    // A word that only shows up in a summary is too loose: it picked random projects for unrelated questions.
+    .filter((x) => x.score >= 3)
     .sort((a, b) => b.score - a.score || newest(a.p, b.p))
     .slice(0, 4);
   if (scored.length === 0) {
@@ -45,4 +46,12 @@ export function mentionedProjects(answer: string, projects: Project[]): string[]
     .sort((a, b) => a.at - b.at)
     .slice(0, 4)
     .map((x) => x.id);
+}
+
+/** Splits **bold** spans out of an AI answer; unpaired asterisks (a cut-off answer) are dropped. */
+export function boldParts(text: string): { text: string; bold: boolean }[] {
+  return text
+    .split(/\*\*([^*]+?)\*\*/)
+    .map((t, i) => ({ text: i % 2 ? t : t.replace(/\*\*/g, ''), bold: i % 2 === 1 }))
+    .filter((x) => x.text);
 }

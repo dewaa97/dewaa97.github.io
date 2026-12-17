@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowUp, X } from 'lucide-react';
 import { cn } from '@/utils/cn';
 import { projectById, useAskStore, type AskMessage } from '@/stores/askStore';
+import { boldParts } from '@/lib/ask';
 import { useWindowStore } from '@/stores/windowStore';
 
 const STATUS: Record<string, string> = {
@@ -56,7 +57,9 @@ function Message({ m, tone }: { m: AskMessage; tone: Tone }) {
   }
   return (
     <div className="flex flex-col gap-3">
-      <p className="whitespace-pre-line leading-relaxed">{m.content}</p>
+      <p className="whitespace-pre-line leading-relaxed">
+        {boldParts(m.content).map((part, i) => (part.bold ? <strong key={i} className="font-semibold">{part.text}</strong> : part.text))}
+      </p>
       {m.projectIds && m.projectIds.length > 0 && (
         <div className="grid gap-2 sm:grid-cols-2">
           {m.projectIds.slice(0, 6).map((id) => (
@@ -64,7 +67,7 @@ function Message({ m, tone }: { m: AskMessage; tone: Tone }) {
           ))}
         </div>
       )}
-      {m.local && <p className={cn('text-xs', tone === 'light' ? 'text-[#6b6f7b]' : 'text-white/70')}>Answered from the project list.</p>}
+      {m.local && <p className={cn('text-xs', tone === 'light' ? 'text-[#6b6f7b]' : 'text-white/70')}>The AI could not answer just now, so this is a keyword search of the project list.</p>}
     </div>
   );
 }

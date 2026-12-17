@@ -32,7 +32,13 @@ export const useAskStore = create<AskState>((set, get) => ({
     if (!q || get().pending) return;
     const history = [...get().messages, { role: 'user' as const, content: q }];
     set({ messages: history, pending: true, panelOpen: true });
-    const reply = await askAi(history.map(({ role, content }) => ({ role, content })));
+    // A keyword-search answer is only "These projects match:" on its own; add the titles so a follow-up has context.
+    const reply = await askAi(
+      history.map(({ role, content, local, projectIds }) => ({
+        role,
+        content: local && projectIds?.length ? `${content} ${projectIds.map((id) => projectById(id)?.title).join(', ')}` : content,
+      }))
+    );
     const msg: AskMessage =
       'answer' in reply
         ? { role: 'assistant', content: reply.answer, projectIds: mentionedProjects(reply.answer, projects) }

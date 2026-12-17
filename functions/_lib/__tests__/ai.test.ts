@@ -19,6 +19,8 @@ describe('ai helpers', () => {
     expect(s).toContain('HRIS');
     expect(s).toContain('Be brief.');
     expect(s).toMatch(/only the facts/i);
+    expect(s).toMatch(/no markdown/i);
+    expect(s).toContain('Status: Live.');
   });
 });
 

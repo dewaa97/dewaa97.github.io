@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { localAnswer, mentionedProjects } from '@/lib/ask';
+import { boldParts, localAnswer, mentionedProjects } from '@/lib/ask';
 import type { Project } from '@/lib/portfolio';
 
 const p = (o: Partial<Project>) =>
@@ -26,6 +26,17 @@ describe('ask: local answers', () => {
     const a = localAnswer('favourite pizza topping', list);
     expect(a.projectIds).toEqual([]);
     expect(a.text).toMatch(/couldn't find/i);
+  });
+  it('ASK-07 a word found only in a summary is not a match (no random project)', () => {
+    const l = [...list, p({ id: 'kk', title: 'KKBSK', summary: 'Handle the sales kit in one waktu window' })];
+    expect(localAnswer('berapa project dia handle dalam satu waktu?', l).projectIds).toEqual([]);
+  });
+});
+
+describe('ask: answer formatting', () => {
+  it('ASK-06 **x** becomes bold parts and stray asterisks are dropped', () => {
+    expect(boldParts('1. **HRIS** — HR system')).toEqual([{ text: '1. ', bold: false }, { text: 'HRIS', bold: true }, { text: ' — HR system', bold: false }]);
+    expect(boldParts('7. **HR')).toEqual([{ text: '7. HR', bold: false }]);
   });
 });
 
