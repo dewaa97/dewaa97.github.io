@@ -2,6 +2,21 @@
 
 Newest first.
 
+## 2026-12-17 (4) — Dewa
+- Owner (admin) password changed: stored as Cloudflare Pages production secret ADMIN_PASSWORD and in local `.dev.vars` (quoted, since `#` starts a comment there). Takes effect on the next deploy.
+- AI Settings model field: no more typing the id, and no native select. Custom dropdown (`src/components/ui/Listbox.tsx`) filled from OpenRouter's live model list via admin-only `/api/ai-models`: only models where every price is 0 and output is text only (music/image models dropped). "Free Models Router" (openrouter/free) is first and marked Recommended because it keeps answering when a free model disappears. A saved model that is no longer free shows as "no longer free". If the list cannot load, the field falls back to typing the id.
+
+## 2026-12-17 (3) — Dewa
+- Ask and Spatial looked the same and both could be asked: Ask design removed. Spatial is the only modern look (Retro stays in Settings). Removed: top-bar Ask/Spatial switch, Ask home screen, "Default" option in Settings, paper desk icons. Settings option renamed Glassy → Spatial. Theme key bumped to theme-storage-v6 so old saved "Ask" choices fall back to Spatial.
+
+## 2026-12-17 (2) — Dewa
+- Pushed to main (d7e8971). CV PDF kept out of the public repo (`docs/sources/*.pdf` gitignored).
+- Spatial felt too luxurious and the city photo too much: make it minimalist. Photo, parallax and colourful gradient dock tiles removed; quiet light backdrop, frosted white surfaces, dark text, monochrome dock icons.
+- Minimal Spatial felt empty ("kosong melompong"). Added a widget board from real data: big name and one line on the left; Now (newest project), In numbers, Live list, Career spans per employer, Contact + résumé on the right. Phone shows name, line and the Now card. Every project item opens it in Portfolio.
+- Board buttons (incl. "Open the résumé") did not respond: the desktop-icon layer (z-10) covered the board. Board now sits at z-11, still under windows; empty board areas pass clicks through.
+- Contact widget uses the duck.com relay address like Resume and Read Me, not the Gmail in portfolio.json.
+- Top-bar menus were see-through (desktop icons showed through the visitor menu): menus are now solid white in Spatial.
+
 ## 2026-12-17 — Dewa
 - "Company: Freelance" was confusing. Detail label is now "Engagement": "Freelance, directly with the client" or "Full-time at <company>". Freelance role is just "Project manager".
 - Owner login: typed password was invisible (white on light grey). Field is now white with dark text; the dialog renders on <body> so the Spatial top bar no longer traps it.

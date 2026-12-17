@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { filterProjects, employersOf, yearRange, type Project } from '@/lib/portfolio';
+import { filterProjects, employersOf, yearRange, careerSpans, type Project } from '@/lib/portfolio';
 
 const p = (id: string, employer: string, sortDate: string, builtWithAi = false) =>
   ({ id, employer, sortDate, builtWithAi }) as Project;
@@ -28,5 +28,24 @@ describe('portfolio year range', () => {
   it('PF-07 shows one year when start and end match or period is empty', () => {
     expect(y('2026-10', 'Oct 2026 – Dec 2026')).toBe('2026');
     expect(y('2025-01', '')).toBe('2025');
+  });
+});
+
+describe('career spans', () => {
+  const p = (employer: string, sortDate: string, period: string) => ({ employer, sortDate, period } as Project);
+  it('PF-08 gives each employer its first and last year, most recent first', () => {
+    expect(
+      careerSpans([
+        p('Jari', '2018-02', 'Feb 2018 – May 2022'),
+        p('Freelance', '2019-05', 'May 2019 – Jul 2021'),
+        p('Freelance', '2021-12', 'Dec 2021 – Feb 2022 · CR May – Oct 2022'),
+        p('FC', '2023-09', 'Sep 2023 – present'),
+        p('FC', '2026-10', 'Oct 2026 – Dec 2026'),
+      ]),
+    ).toEqual([
+      { employer: 'FC', years: '2023–now' },
+      { employer: 'Freelance', years: '2019–2022' },
+      { employer: 'Jari', years: '2018–2022' },
+    ]);
   });
 });

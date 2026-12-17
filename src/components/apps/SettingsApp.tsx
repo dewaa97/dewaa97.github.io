@@ -1,6 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { useThemeStore, themes } from '@/stores/themeStore';
-import { Moon, Sun, Upload, Monitor, Box, Smartphone, Info, Terminal } from 'lucide-react';
+import { Moon, Sun, Upload, Box, Smartphone, Info, Terminal } from 'lucide-react';
 import { cn } from '@/utils/cn';
 import dfsLogo from '@/assets/dfs-logo.svg';
 
@@ -94,21 +94,6 @@ export const SettingsApp = () => {
                         <h4 className="text-sm font-medium mb-3 text-muted-foreground">Theme Style</h4>
                         <div className="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-2xl">
                             <button 
-                                onClick={() => setTheme('default')}
-                                className={cn(
-                                    "flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-all",
-                                    currentTheme === 'default' ? "border-primary bg-primary/5" : "border-border hover:border-primary/50"
-                                )}
-                            >
-                                <div className="w-full aspect-video bg-zinc-100 dark:bg-zinc-800 border border-border rounded-lg shadow-sm mb-2 flex items-center justify-center relative overflow-hidden">
-                                     {/* Preview of Default Style */}
-                                     <div className="absolute inset-x-4 top-4 bottom-0 bg-white dark:bg-black rounded-t-lg border border-border shadow-md" />
-                                     <Monitor className="relative z-10 text-muted-foreground" />
-                                </div>
-                                <span className="text-sm font-medium flex items-center gap-2">Default</span>
-                            </button>
-                            
-                            <button 
                                 onClick={() => setTheme('retro')}
                                 className={cn(
                                     "flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-all",
@@ -130,12 +115,12 @@ export const SettingsApp = () => {
                                     currentTheme === 'glassy' ? "border-primary bg-primary/5" : "border-border hover:border-primary/50"
                                 )}
                             >
-                                <div className="w-full aspect-video bg-gradient-to-br from-blue-400 to-purple-500 rounded-lg shadow-sm mb-2 flex items-center justify-center relative overflow-hidden">
-                                     {/* Preview of Glassy Style */}
-                                     <div className="absolute inset-x-4 top-4 bottom-0 bg-white/30 backdrop-blur-md rounded-t-xl border border-white/40 shadow-lg" />
-                                     <Smartphone className="relative z-10 text-white drop-shadow-md" />
+                                <div className="w-full aspect-video bg-gradient-to-b from-[#F3F3F1] to-[#DFE0DC] border border-border rounded-lg shadow-sm mb-2 flex items-center justify-center relative overflow-hidden">
+                                     {/* Preview of Spatial Style */}
+                                     <div className="absolute inset-x-4 top-4 bottom-0 bg-white/80 rounded-t-xl border border-black/[0.06] shadow-sm" />
+                                     <Smartphone className="relative z-10 text-[#14161c]" />
                                 </div>
-                                <span className="text-sm font-medium flex items-center gap-2">Glassy</span>
+                                <span className="text-sm font-medium flex items-center gap-2">Spatial</span>
                             </button>
                         </div>
                     </section>

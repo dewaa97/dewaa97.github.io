@@ -86,4 +86,3 @@
   .pf-detail { grid-template-columns: minmax(0, 1fr); }
 }
 
-@keyframes ribbon { to { transform: translateX(-50%); } }

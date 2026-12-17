@@ -13,9 +13,9 @@ export async function askAi(messages: { role: 'user' | 'assistant'; content: str
   }
 }
 
-async function adminFetch<T>(method: 'GET' | 'PUT', body?: unknown): Promise<T> {
+async function adminFetch<T>(method: 'GET' | 'PUT', body?: unknown, path = '/api/ai-settings'): Promise<T> {
   const token = useAdminStore.getState().token;
-  const res = await fetch('/api/ai-settings', {
+  const res = await fetch(path, {
     method,
     headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
     body: body ? JSON.stringify(body) : undefined,
@@ -28,3 +28,6 @@ async function adminFetch<T>(method: 'GET' | 'PUT', body?: unknown): Promise<T> 
 export const getAiSettings = () => adminFetch<AiSettingsView>('GET');
 export const saveAiSettings = (s: { apiKey?: string; model: string; enabled: boolean; extraPrompt: string }) =>
   adminFetch<AiSettingsView>('PUT', s);
+
+export type ModelOption = { id: string; name: string; context: number };
+export const getFreeModels = () => adminFetch<{ models: ModelOption[] }>('GET', undefined, '/api/ai-models').then((r) => r.models);

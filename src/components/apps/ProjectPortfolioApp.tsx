@@ -2,35 +2,13 @@ import { useEffect, useMemo, useState } from 'react';
 import { useAskStore } from '@/stores/askStore';
 import { cn } from '@/utils/cn';
 import portfolioData from '@/data/portfolio-projects.json';
-import { employersOf, filterProjects, yearRange, type Project } from '@/lib/portfolio';
-
-const statusLabels: Record<string, string> = {
-  live: 'Live',
-  public: 'Public',
-  internal: 'Internal',
-  poc: 'Proof of concept',
-  'pending-launch': 'Pending go-live',
-  'in-development': 'In development',
-  ongoing: 'Ongoing',
-  delivered: 'Delivered',
-};
+import { employersOf, filterProjects, statusColor, statusLabels, yearRange, type Project } from '@/lib/portfolio';
 
 /** How Dewa worked on it: freelance is not a company. */
 const engagement = (employer: string) => (employer === 'Freelance' ? 'Freelance, directly with the client' : `Full-time at ${employer}`);
 
 // Tabs use the short name; full legal names stay in the rows and details.
 const shortName = (name: string) => name.replace(/^PT /, '').replace(/ (Technologies|International|Indonesia)$/, '');
-
-const statusColor: Record<string, string> = {
-  live: '#16A34A',
-  public: '#16A34A',
-  ongoing: '#2563EB',
-  'pending-launch': '#D97706',
-  'in-development': '#D97706',
-  poc: '#7C3AED',
-  delivered: '#64748B',
-  internal: '#64748B',
-};
 
 export const ProjectPortfolioApp = () => {
   const all = portfolioData.projects as Project[];
@@ -41,7 +19,7 @@ export const ProjectPortfolioApp = () => {
   const [aiOnly, setAiOnly] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
 
-  // Opened from an answer card or the ribbon: show that project expanded.
+  // Opened from an answer card or a desktop widget: show that project expanded.
   const focus = useAskStore((s) => s.focus);
   useEffect(() => {
     if (!focus) return;

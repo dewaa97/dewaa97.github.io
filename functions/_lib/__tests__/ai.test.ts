@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildSystemPrompt, publicSettings, trimHistory } from '../ai';
+import { buildSystemPrompt, publicSettings, trimHistory, freeTextModels } from '../ai';
 
 describe('ai helpers', () => {
   it('AI-01 never exposes the API key, only its last 4 characters', () => {
@@ -19,5 +19,26 @@ describe('ai helpers', () => {
     expect(s).toContain('HRIS');
     expect(s).toContain('Be brief.');
     expect(s).toMatch(/only the facts/i);
+  });
+});
+
+describe('free model list', () => {
+  const m = (id: string, name: string, out: string[], pricing: Record<string, string>, context = 1000) => ({
+    id, name, context_length: context, pricing, architecture: { input_modalities: ['text'], output_modalities: out },
+  });
+  it('AI-04 keeps free text models only, router first, then by name', () => {
+    const out = freeTextModels([
+      m('z/glm:free', 'Z: GLM (free)', ['text'], { prompt: '0', completion: '0' }, 1048576),
+      m('google/lyria', 'Lyria', ['text', 'audio'], { prompt: '0', completion: '0', request: '0.1' }),
+      m('paid/model', 'Paid', ['text'], { prompt: '0.000001', completion: '0.000002' }),
+      m('a/gemma:free', 'A: Gemma (free)', ['text'], { prompt: '0', completion: '0', request: '0' }),
+      m('openrouter/free', 'Free Models Router', ['text'], { prompt: '0', completion: '0' }),
+      { id: 'broken' },
+    ]);
+    expect(out).toEqual([
+      { id: 'openrouter/free', name: 'Free Models Router', context: 1000 },
+      { id: 'a/gemma:free', name: 'A: Gemma (free)', context: 1000 },
+      { id: 'z/glm:free', name: 'Z: GLM (free)', context: 1048576 },
+    ]);
   });
 });

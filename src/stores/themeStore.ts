@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
-export type ThemeType = 'default' | 'retro' | 'glassy';
+export type ThemeType = 'retro' | 'glassy';
 
 interface ThemeState {
   currentTheme: ThemeType;
@@ -30,35 +30,17 @@ export const useThemeStore = create<ThemeState>()(
       setWallpaper: (url) => set({ wallpaper: url }),
       
       wallpaperPresets: [
-        'url(/wallpapers/marina-bay-blue-hour.jpg)',
-        'radial-gradient(rgba(20,22,28,0.08) 1px, transparent 1px) 0 0 / 22px 22px, #EEF0F3',
+        'linear-gradient(180deg, #F3F3F1 0%, #DFE0DC 100%)'
       ],
       addWallpaperPreset: (url) => set((state) => ({ wallpaperPresets: [...state.wallpaperPresets, url] })),
     }),
     {
-      name: 'theme-storage-v4',
+      name: 'theme-storage-v6',
     }
   )
 );
 
 export const themes = {
-  default: {
-    name: 'Ask',
-    colors: {
-      background: 'bg-[#EEF0F3]',
-      foreground: 'text-foreground',
-      windowBg: 'bg-white',
-      windowBorder: 'border-black/[0.08]',
-      topBarBg: 'bg-white/70 backdrop-blur-xl',
-      topBarText: 'text-[#14161c]',
-    },
-    borderRadius: 'rounded-2xl',
-    font: 'font-sans',
-    shadow: 'shadow-[0_30px_70px_-20px_rgba(20,22,40,0.45)]',
-    wallpapers: ['radial-gradient(rgba(20,22,28,0.08) 1px, transparent 1px) 0 0 / 22px 22px, #EEF0F3'],
-    wallpaper: 'radial-gradient(rgba(20,22,28,0.08) 1px, transparent 1px) 0 0 / 22px 22px, #EEF0F3',
-    iconStyle: 'default',
-  },
   retro: {
     name: 'Retro Paper',
     colors: {
@@ -86,16 +68,16 @@ export const themes = {
     colors: {
       background: 'bg-transparent',
       foreground: 'text-foreground',
-      windowBg: 'bg-white/75 backdrop-blur-2xl backdrop-saturate-150',
-      windowBorder: 'border-white/60',
-      topBarBg: 'bg-black/20 backdrop-blur-xl',
-      topBarText: 'text-white',
+      windowBg: 'bg-white/85 backdrop-blur-2xl',
+      windowBorder: 'border-black/[0.06]',
+      topBarBg: 'bg-white/60 backdrop-blur-xl border-b border-black/[0.06]',
+      topBarText: 'text-[#14161c]',
     },
     borderRadius: 'rounded-[22px]',
     font: 'font-sans',
-    shadow: 'shadow-[0_40px_90px_-24px_rgba(0,0,30,0.75)]',
-    wallpapers: ['url(/wallpapers/marina-bay-blue-hour.jpg)'],
-    wallpaper: 'url(/wallpapers/marina-bay-blue-hour.jpg)',
+    shadow: 'shadow-[0_24px_60px_-24px_rgba(20,22,28,0.28)]',
+    wallpapers: ['linear-gradient(180deg, #F3F3F1 0%, #DFE0DC 100%)'],
+    wallpaper: 'linear-gradient(180deg, #F3F3F1 0%, #DFE0DC 100%)',
     iconStyle: 'glassy',
   }
 };

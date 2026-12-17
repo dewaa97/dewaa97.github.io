@@ -1,9 +1,16 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { cn } from '@/utils/cn';
-import { askAi, getAiSettings, saveAiSettings, type AiSettingsView } from '@/lib/askApi';
+import { askAi, getAiSettings, getFreeModels, saveAiSettings, type AiSettingsView, type ModelOption } from '@/lib/askApi';
 import { useAdminStore } from '@/stores/adminStore';
+import { Listbox, type ListboxOption } from '@/components/ui/Listbox';
 
 const field = 'w-full rounded-xl border border-black/10 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#14161c] focus:ring-2 focus:ring-[#14161c]/10';
+
+const contextLabel = (n: number) => (n >= 1_000_000 ? `${Math.round(n / 1_000_000)}M` : `${Math.round(n / 1000)}K`);
+export const modelOption = (m: ModelOption): ListboxOption =>
+  m.id === 'openrouter/free'
+    ? { value: m.id, label: 'Free Models Router', badge: 'Recommended', hint: contextLabel(m.context) }
+    : { value: m.id, label: m.name.replace(/\s*\(free\)\s*$/i, ''), hint: contextLabel(m.context) };
 
 /** Admin only: the OpenRouter key and model the "Ask" bar uses. */
 export const AiSettingsApp = () => {
@@ -16,6 +23,8 @@ export const AiSettingsApp = () => {
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
   const [trial, setTrial] = useState<string | null>(null);
+  const [models, setModels] = useState<ModelOption[] | null>(null);
+  const [modelsError, setModelsError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!isAdmin) return;
@@ -27,6 +36,9 @@ export const AiSettingsApp = () => {
         setEnabled(s.enabled);
       })
       .catch((e: Error) => setNote({ kind: 'error', text: e.message }));
+    getFreeModels()
+      .then(setModels)
+      .catch((e: Error) => setModelsError(e.message));
   }, [isAdmin]);
 
   if (!isAdmin) return <p className="p-8 text-sm text-muted-foreground">Sign in as admin to change the AI settings.</p>;
@@ -75,17 +87,28 @@ export const AiSettingsApp = () => {
           />
         </label>
 
-        <label className="grid gap-1.5 text-sm font-medium">
-          Model
-          <input value={model} onChange={(e) => setModel(e.target.value)} placeholder="e.g. a model id ending in :free" className={field} />
+        <div className="grid gap-1.5 text-sm font-medium">
+          <label htmlFor="ai-model">Model</label>
+          {models ? (
+            <Listbox
+              id="ai-model"
+              value={model}
+              onChange={setModel}
+              placeholder="Choose a free model"
+              options={[
+                ...(model && !models.some((m) => m.id === model) ? [{ value: model, label: model, hint: 'no longer free' }] : []),
+                ...models.map(modelOption),
+              ]}
+            />
+          ) : (
+            <input id="ai-model" value={model} onChange={(e) => setModel(e.target.value)} placeholder={modelsError ? 'Paste a model id ending in :free' : 'Loading free models…'} className={field} />
+          )}
           <span className="text-xs font-normal text-muted-foreground">
-            Pick a free model on{' '}
-            <a href="https://openrouter.ai/models?max_price=0" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
-              openrouter.ai/models
-            </a>{' '}
-            and paste its id. Free models change often; if answers stop, try another one.
+            {modelsError
+              ? `Could not load the list (${modelsError}). Paste a model id instead.`
+              : 'Live list of free text models on OpenRouter. "Free Models Router" picks a working one for you, so it keeps answering when a free model is removed.'}
           </span>
-        </label>
+        </div>
 
         <label className="grid gap-1.5 text-sm font-medium">
           Extra instructions (optional)

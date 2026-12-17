@@ -46,3 +46,26 @@ export function buildSystemPrompt(profile: { name: string; title: string; summar
     .filter(Boolean)
     .join('\n');
 }
+
+export type ModelOption = { id: string; name: string; context: number };
+type RawModel = {
+  id?: string;
+  name?: string;
+  context_length?: number;
+  pricing?: Record<string, string>;
+  architecture?: { output_modalities?: string[] };
+};
+
+const ROUTER = 'openrouter/free';
+
+/** OpenRouter's model list cut to models that cost nothing and answer in text only (drops music/image models). */
+export function freeTextModels(data: RawModel[]): ModelOption[] {
+  return data
+    .filter((m) => {
+      const prices = Object.values(m.pricing ?? {});
+      const out = m.architecture?.output_modalities ?? [];
+      return m.id && prices.length > 0 && prices.every((p) => Number(p) === 0) && out.length === 1 && out[0] === 'text';
+    })
+    .map((m) => ({ id: m.id!, name: m.name ?? m.id!, context: m.context_length ?? 0 }))
+    .sort((a, b) => Number(b.id === ROUTER) - Number(a.id === ROUTER) || a.name.localeCompare(b.name));
+}

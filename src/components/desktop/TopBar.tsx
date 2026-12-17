@@ -23,7 +23,7 @@ export const TopBar = () => {
   const [isAdminLoginOpen, setIsAdminLoginOpen] = useState(false);
   const { windows, activeWindowId, focusWindow, minimizeWindow, closeAllWindows } = useWindowStore();
   const { apps } = useAppStore();
-  const { currentTheme, isDarkMode, setTheme } = useThemeStore();
+  const { currentTheme, isDarkMode } = useThemeStore();
   const { visitorType, setVisitorType, clearVisitorType } = useUserStore();
   const { isAdmin, clearAdminSession } = useAdminStore();
   const { cleanUpIcons } = useDesktopIconStore();
@@ -106,7 +106,7 @@ export const TopBar = () => {
         "fixed top-0 left-0 right-0 h-8 flex items-center justify-between px-4 text-sm font-medium z-[100] select-none transition-all duration-300",
         theme.colors.topBarBg,
         theme.colors.topBarText,
-        isRetro ? "font-[IBM_Plex_Sans] border-b border-[#d0c8b6]" : !isGlassy ? "border-b border-black/10" : ""
+        isRetro ? "font-[IBM_Plex_Sans] border-b border-[#d0c8b6]" : !isGlassy && "border-b border-black/10"
     )}>
       {/* Background gradient for visibility only in default theme */}
 
@@ -122,12 +122,12 @@ export const TopBar = () => {
             }}
             className={cn(
               'font-bold flex items-center gap-2 cursor-pointer px-2 py-0.5 rounded transition-colors',
-              isUserMenuOpen && (isRetro ? "bg-[#d0c8b6]/30" : isGlassy ? "bg-white/10" : "bg-black/5"),
-              isRetro ? "hover:bg-[#d0c8b6]/30" : isGlassy ? "hover:bg-white/10" : "hover:bg-black/5",
+              isUserMenuOpen && (isRetro ? "bg-[#d0c8b6]/30" : "bg-black/5"),
+              isRetro ? "hover:bg-[#d0c8b6]/30" : "hover:bg-black/5",
               false
             )}
           >
-            <div className={cn('w-4 h-4 rounded-full shadow-sm', isRetro ? 'bg-[#2d2d2d]' : isGlassy ? 'bg-white' : 'bg-primary')} />
+            <div className={cn('w-4 h-4 rounded-full shadow-sm', isRetro ? 'bg-[#2d2d2d]' : 'bg-[#14161c]')} />
             dewaa97
           </div>
 
@@ -136,9 +136,7 @@ export const TopBar = () => {
               "absolute top-full left-0 mt-1 w-56 rounded-lg shadow-xl border p-1 overflow-hidden animate-in fade-in zoom-in-95 duration-100",
               isRetro 
                   ? "bg-[#fcfbf9] border-[#d0c8b6] text-[#2d2d2d] shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)]" 
-                  : isGlassy
-                      ? "bg-white/60 dark:bg-black/60 backdrop-blur-xl border-white/20 text-foreground"
-                      : "bg-white dark:bg-zinc-800 border-border text-foreground"
+                  : "bg-white dark:bg-zinc-800 border-border text-foreground"
             )}>
               <div className="px-2 py-1.5 text-xs font-semibold opacity-70 border-b border-border mb-1">
                 Visitor Session
@@ -246,8 +244,8 @@ export const TopBar = () => {
                 <button 
                     className={cn(
                         "px-2 py-0.5 rounded cursor-pointer transition-colors flex items-center gap-1",
-                        isWindowMenuOpen && (isRetro ? "bg-[#d0c8b6]/30" : isGlassy ? "bg-white/10" : "bg-black/5"),
-                        isRetro ? "hover:bg-[#d0c8b6]/30" : isGlassy ? "hover:bg-white/10" : "hover:bg-black/5"
+                        isWindowMenuOpen && (isRetro ? "bg-[#d0c8b6]/30" : "bg-black/5"),
+                        isRetro ? "hover:bg-[#d0c8b6]/30" : "hover:bg-black/5"
                     )}
                     onClick={(e) => {
                         e.stopPropagation();
@@ -265,9 +263,7 @@ export const TopBar = () => {
                         "absolute top-full left-0 mt-1 w-48 rounded-lg shadow-xl border p-1 overflow-hidden animate-in fade-in zoom-in-95 duration-100",
                         isRetro 
                             ? "bg-[#fcfbf9] border-[#d0c8b6] text-[#2d2d2d] shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)]" 
-                            : isGlassy
-                                ? "bg-white/60 dark:bg-black/60 backdrop-blur-xl border-white/20 text-foreground"
-                                : "bg-white dark:bg-zinc-800 border-border text-foreground"
+                            : "bg-white dark:bg-zinc-800 border-border text-foreground"
                     )}>
                         <div className="px-2 py-1.5 text-xs font-semibold opacity-70 border-b border-border mb-1">
                             Open Applications
@@ -372,8 +368,8 @@ export const TopBar = () => {
               <button
                 className={cn(
                   'px-2 py-0.5 rounded cursor-pointer transition-colors flex items-center gap-1',
-                  isIconMenuOpen && (isRetro ? 'bg-[#d0c8b6]/30' : 'bg-white/10'),
-                  isRetro ? 'hover:bg-[#d0c8b6]/30' : 'hover:bg-white/10'
+                  isIconMenuOpen && (isRetro ? 'bg-[#d0c8b6]/30' : 'bg-black/5'),
+                  isRetro ? 'hover:bg-[#d0c8b6]/30' : 'hover:bg-black/5'
                 )}
                 onClick={(e) => {
                   e.stopPropagation();
@@ -391,9 +387,7 @@ export const TopBar = () => {
                     'absolute top-full left-0 mt-1 w-52 rounded-lg shadow-xl border p-1 overflow-hidden animate-in fade-in zoom-in-95 duration-100',
                     isRetro
                       ? 'bg-[#fcfbf9] border-[#d0c8b6] text-[#2d2d2d] shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)]'
-                      : isGlassy
-                        ? 'bg-white/60 dark:bg-black/60 backdrop-blur-xl border-white/20 text-foreground'
-                        : 'bg-white dark:bg-zinc-800 border-border text-foreground'
+                      : 'bg-white dark:bg-zinc-800 border-border text-foreground'
                   )}
                 >
                   <div className="px-2 py-1.5 text-xs font-semibold opacity-70 border-b border-border mb-1">
@@ -425,25 +419,6 @@ export const TopBar = () => {
           "flex items-center gap-4",
           false
       )}>
-        {/* Design switch: lets visitors compare the two looks. */}
-        {!isRetro && (
-          <div role="group" aria-label="Design" className={cn('flex rounded-full p-0.5 text-xs', isGlassy ? 'bg-white/15' : 'bg-black/5')}>
-            {([['default', 'Ask'], ['glassy', 'Spatial']] as const).map(([id, label]) => (
-              <button
-                key={id}
-                type="button"
-                aria-pressed={currentTheme === id}
-                onClick={() => setTheme(id)}
-                className={cn(
-                  'px-3 py-0.5 rounded-full transition-colors',
-                  currentTheme === id ? (isGlassy ? 'bg-white text-[#14161c]' : 'bg-[#14161c] text-white') : 'opacity-80 hover:opacity-100'
-                )}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        )}
         {/* Active Window Title (Mac style) */}
         {activeWindowId && (
              <div className="hidden md:flex items-center gap-2 text-xs font-medium opacity-90">
