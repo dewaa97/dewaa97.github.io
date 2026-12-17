@@ -4,7 +4,7 @@ Newest first.
 
 ## 2026-12-17 (8) — Dewa
 - Ask could not say how long Dewa has been a PM although the résumé has the dates. Cause: the AI only got the projects and the bio, not the work history, and did not know today's date. The system prompt now includes every résumé job with its dates and today's month and year.
-- Bio "3+ years" changed to "5+ years" (PM since Jul 2021), then to "9 years in tech, 5+ as a project manager." (career since Nov 2017).
+- Bio "3+ years" changed to "5+ years" (PM since Jul 2021), then to "9 years in tech, 5+ as an IT project manager." (career since Nov 2017; "IT" so recruiters do not read it as another field).
 
 ## 2026-12-17 (7) — Dewa
 - Long questions were cut off in the one-line ask bar. It is now a text area that grows to about five lines, then scrolls. Enter sends, Shift+Enter adds a line, and the send button stays at the bottom right.
