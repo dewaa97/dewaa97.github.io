@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 2026-12-17 (8) — Dewa
+- Ask could not say how long Dewa has been a PM although the résumé has the dates. Cause: the AI only got the projects and the bio, not the work history, and did not know today's date. The system prompt now includes every résumé job with its dates and today's month and year.
+- Bio "3+ years" changed to "5+ years": counted from PM at PT Jari Solusi International, Jul 2021.
+
+## 2026-12-17 (7) — Dewa
+- Long questions were cut off in the one-line ask bar. It is now a text area that grows to about five lines, then scrolls. Enter sends, Shift+Enter adds a line, and the send button stays at the bottom right.
+
 ## 2026-12-17 (6) — Dewa
 - Ask answers showed raw `**`, got cut off ("7. **HR"), and some questions got a random project (KKBSK) with no memory of the chat. Cause: free "thinking" models used up the 400-token budget, leaving a cut or empty answer, so the page fell back to keyword search, which matched any word in a summary and ignores the chat. Fixed: 2000-token budget with low reasoning effort, one retry; prompt asks for plain text, readable status labels and follow-ups that use earlier messages; `**bold**` is rendered as bold and stray asterisks dropped; keyword search only matches title/subtitle/client/employer; a keyword-search answer is passed on with its project titles so a follow-up has context; its note now says the AI could not answer.
 

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { ArrowUp, X } from 'lucide-react';
 import { cn } from '@/utils/cn';
 import { projectById, useAskStore, type AskMessage } from '@/stores/askStore';
@@ -95,7 +95,15 @@ export function AskInput({ tone, size = 'lg', autoFocus }: { tone: Tone; size?: 
   const { ask, pending, messages, reset } = useAskStore();
   const [value, setValue] = useState('');
   const [hint, setHint] = useState(0);
-  const input = useRef<HTMLInputElement>(null);
+  const input = useRef<HTMLTextAreaElement>(null);
+
+  // Grow with the question, up to about five lines, then scroll inside.
+  useLayoutEffect(() => {
+    const el = input.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${Math.min(el.scrollHeight, 160)}px`;
+  }, [value]);
 
   useEffect(() => {
     const t = window.setInterval(() => setHint((h) => (h + 1) % SUGGESTIONS.length), 3500);
@@ -112,34 +120,45 @@ export function AskInput({ tone, size = 'lg', autoFocus }: { tone: Tone; size?: 
     };
   }, []);
 
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
+  const send = () => {
     if (!value.trim()) return;
     void ask(value);
     setValue('');
+  };
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    send();
+  };
+  const onKeyDown = (e: ReactKeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+      e.preventDefault();
+      send();
+    }
   };
 
   return (
     <form onSubmit={submit} className="relative w-full">
       <label htmlFor={`ask-${tone}`} className="sr-only">Ask about Dewa's work</label>
-      <input
+      <textarea
         id={`ask-${tone}`}
         ref={input}
+        rows={1}
         autoFocus={autoFocus}
         value={value}
         onChange={(e) => setValue(e.target.value)}
+        onKeyDown={onKeyDown}
         placeholder={SUGGESTIONS[hint]}
         autoComplete="off"
         maxLength={500}
         className={cn(
-          'w-full outline-none transition-shadow',
-          size === 'lg' ? 'h-16 rounded-[20px] pl-6 pr-28 text-lg' : 'h-12 rounded-2xl pl-4 pr-24 text-[15px]',
+          'block w-full resize-none outline-none transition-shadow leading-6',
+          size === 'lg' ? 'min-h-16 rounded-[20px] py-5 pl-6 pr-28 text-lg' : 'min-h-12 rounded-2xl py-3 pl-4 pr-24 text-[15px]',
           tone === 'light'
             ? 'bg-white text-[#14161c] placeholder:text-[#8a8e99] shadow-[0_2px_0_rgba(0,0,0,.03),0_18px_40px_-18px_rgba(20,20,60,.45)] focus:shadow-[0_0_0_3px_#14161c]'
             : 'bg-white/15 text-white placeholder:text-white/65 focus:bg-white/25'
         )}
       />
-      <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+      <div className={cn('absolute right-2 flex items-center gap-1', size === 'lg' ? 'bottom-2' : 'bottom-1.5')}>
         {messages.length > 0 && (
           <button type="button" onClick={reset} aria-label="Clear conversation" className={cn('size-9 grid place-items-center rounded-xl', tone === 'light' ? 'text-[#6b6f7b] hover:bg-black/5' : 'text-white/80 hover:bg-white/15')}>
             <X size={16} />

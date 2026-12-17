@@ -34,7 +34,7 @@ describe('ask: local answers', () => {
 });
 
 describe('ask: answer formatting', () => {
-  it('ASK-06 **x** becomes bold parts and stray asterisks are dropped', () => {
+  it('ASK-09 **x** becomes bold parts and stray asterisks are dropped', () => {
     expect(boldParts('1. **HRIS** — HR system')).toEqual([{ text: '1. ', bold: false }, { text: 'HRIS', bold: true }, { text: ' — HR system', bold: false }]);
     expect(boldParts('7. **HR')).toEqual([{ text: '7. HR', bold: false }]);
   });

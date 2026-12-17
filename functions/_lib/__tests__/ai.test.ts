@@ -24,6 +24,17 @@ describe('ai helpers', () => {
   });
 });
 
+describe('system prompt: work history', () => {
+  it('AI-06 includes every job with its dates, and today, so durations can be worked out', () => {
+    const s = buildSystemPrompt(
+      { name: 'Dewa', title: 'PM', experience: [{ position: 'Project Manager', company: 'PT Jari Solusi International', startDate: 'Jul 2021', endDate: 'May 2022', description: 'Led teams.' }] },
+      [], '', 'December 2026'
+    );
+    expect(s).toContain('- Project Manager at PT Jari Solusi International, Jul 2021 to May 2022. Led teams.');
+    expect(s).toContain('Today is December 2026.');
+  });
+});
+
 describe('free model list', () => {
   const m = (id: string, name: string, out: string[], pricing: Record<string, string>, context = 1000) => ({
     id, name, context_length: context, pricing, architecture: { input_modalities: ['text'], output_modalities: out },

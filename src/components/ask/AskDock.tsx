@@ -44,7 +44,7 @@ export function AskDock({ visibleAppIds }: { visibleAppIds: string[] }) {
           <AskSuggestions tone="light" />
         </div>
       )}
-      <div className={`pointer-events-auto w-full max-w-[680px] rounded-[24px] p-2 flex items-center gap-2 ${glass}`}>
+      <div className={`pointer-events-auto w-full max-w-[680px] rounded-[24px] p-2 flex items-end gap-2 ${glass}`}>
         <div className="hidden sm:flex gap-2.5 pl-1.5 pr-1 pt-1">
           {DOCK_APPS.filter((a) => visibleAppIds.includes(a.id)).map((a) => (
             <button

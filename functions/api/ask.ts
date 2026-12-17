@@ -17,7 +17,13 @@ export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
   if (history.length === 0 || history[history.length - 1].role !== 'user') return errorResponse('Ask a question first.');
 
   const info = portfolio.personalInfo as { name: string; title: string; bio?: string };
-  const system = buildSystemPrompt({ name: info.name, title: info.title, summary: info.bio }, projects.projects, settings.extraPrompt);
+  const today = new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+  const system = buildSystemPrompt(
+    { name: info.name, title: info.title, summary: info.bio, experience: portfolio.experience },
+    projects.projects,
+    settings.extraPrompt,
+    today
+  );
 
   // Free models are often busy or spend the whole budget "thinking", which leaves an empty answer: try twice.
   let reason = '';
